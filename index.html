@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نظام محاسبة الشركاء — تجارة البذور والأسمدة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-950: #060b16;
+      --navy-900: #0f172a;
+      --navy-800: #16223d;
+      --navy-700: #1e2f52;
+      --gold-500: #d4af37;
+      --gold-400: #e5c458;
+      --gold-soft: rgba(212, 175, 55, 0.14);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: rgba(212, 175, 55, 0.25);
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --success: #10b981;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: radial-gradient(circle at top, #172544 0%, var(--navy-950) 65%);
+      color: var(--text-main);
+      min-height: 100vh;
+    }
+
+    /* شاشة الدخول */
+    #authScreen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .auth-card {
+      width: 100%;
+      max-width: 420px;
+      background: linear-gradient(180deg, rgba(22,34,61,0.96), rgba(15,23,42,0.98));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px 26px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.55);
+    }
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--gold-soft);
+      color: var(--gold-400);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .auth-card h1 { font-size: 23px; font-weight: 800; margin-bottom: 6px; }
+    .auth-card p { color: var(--text-muted); font-size: 14px; margin-bottom: 22px; }
+
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 13px; color: var(--gold-400); margin-bottom: 6px; font-weight: 700; }
+    .field input, .field select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(148,163,184,0.28);
+      background: var(--navy-950);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+    .field input:focus, .field select:focus { border-color: var(--gold-500); }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 11px 16px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-500), var(--gold-400));
+      color: var(--navy-950);
+      width: 100%;
+    }
+    .btn-gold:hover { filter: brightness(1.06); }
+    .btn-outline {
+      background: transparent;
+      color: var(--gold-400);
+      border: 1px solid var(--border);
+    }
+    .btn-danger {
+      background: rgba(239,68,68,0.16);
+      color: #fca5a5;
+      border: 1px solid rgba(239,68,68,0.35);
+    }
+    .error-msg {
+      margin-top: 12px;
+      color: #fca5a5;
+      background: rgba(239,68,68,0.14);
+      border: 1px solid rgba(239,68,68,0.3);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      display: none;
+    }
+
+    /* التطبيق الرئيسي */
+    #appScreen { display: none; padding: 20px; max-width: 1280px; margin: 0 auto; }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--navy-900);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+    }
+    .topbar-title h2 { font-size: 20px; font-weight: 800; color: var(--gold-400); }
+    .topbar-title span { font-size: 13px; color: var(--text-muted); }
+    .topbar-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .kpi {
+      background: var(--navy-900);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .kpi .label { font-size: 12px; color: var(--text-muted); margin-bottom: 6px; }
+    .kpi .value { font-size: 21px; font-weight: 800; color: var(--text-main); }
+    .kpi.gold .value { color: var(--gold-400); }
+
+    .panel {
+      background: var(--navy-900);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .panel h3 { font-size: 16px; font-weight: 800; color: var(--gold-400); margin-bottom: 14px; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td {
+      padding: 11px 10px;
+      border-bottom: 1px solid rgba(148,163,184,0.16);
+      text-align: right;
+      white-space: nowrap;
+    }
+    th { color: var(--gold-400); background: rgba(15,23,42,0.7); font-weight: 800; }
+    .tag {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-block;
+    }
+    .tag-paid { background: rgba(16,185,129,0.18); color: #6ee7b7; }
+    .tag-partial { background: rgba(245,158,11,0.18); color: #fcd34d; }
+    .tag-credit { background: rgba(239,68,68,0.18); color: #fca5a5; }
+    .overdue-row { background: rgba(239,68,68,0.08); }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff; color: #000; }
+      .panel, .kpi, .topbar { border-color: #ccc; background: #fff; color: #000; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- شاشة تسجيل الدخول -->
+  <section id="authScreen">
+    <div class="auth-card">
+      <div class="brand-badge">Grain Trade • نظام الشركاء</div>
+      <h1>تسجيل الدخول</h1>
+      <p>أدخل اسم المستخدم وكلمة المرور للوصول إلى السجلات المحاسبية.</p>
+      <form id="loginForm">
+        <div class="field">
+          <label for="username">اسم المستخدم</label>
+          <input id="username" type="text" required autocomplete="username" placeholder="مثال: trt1980" />
+        </div>
+        <div class="field">
+          <label for="password">كلمة المرور</label>
+          <input id="password" type="password" required autocomplete="current-password" placeholder="••••••••" />
+        </div>
+        <button class="btn btn-gold" type="submit">دخول آمن</button>
+        <div id="authError" class="error-msg"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- لوحة النظام بعد تسجيل الدخول -->
+  <main id="appScreen">
+    <header class="topbar">
+      <div class="topbar-title">
+        <h2>سجل البذور والأسمدة — الشركاء الثلاثة</h2>
+        <span id="userBadge">متصل</span>
+      </div>
+      <div class="topbar-actions no-print">
+        <button class="btn btn-outline" id="exportCsvBtn">تصدير CSV</button>
+        <button class="btn btn-outline" onclick="window.print()">طباعة</button>
+        <button class="btn btn-danger" id="logoutBtn">تسجيل خروج</button>
+      </div>
+    </header>
+
+    <section class="kpi-grid">
+      <div class="kpi"><div class="label">إجمالي المبيعات</div><div class="value" id="kpiSales">0</div></div>
+      <div class="kpi"><div class="label">إجمالي المشتريات</div><div class="value" id="kpiPurchases">0</div></div>
+      <div class="kpi gold"><div class="label">صافي الأرباح</div><div class="value" id="kpiProfit">0</div></div>
+      <div class="kpi gold"><div class="label">حصة كل شريك (÷3)</div><div class="value" id="kpiShare">0</div></div>
+      <div class="kpi"><div class="label">ديون لنا (متبقي الزبائن)</div><div class="value" id="kpiReceivable">0</div></div>
+      <div class="kpi"><div class="label">تنبيهات التأخير</div><div class="value" id="kpiOverdue">0</div></div>
+    </section>
+
+    <section class="panel no-print">
+      <h3 id="formTitle">إضافة فاتورة جديدة</h3>
+      <form id="invoiceForm" class="form-grid">
+        <input type="hidden" id="editId" />
+        <div class="field"><label>المادة</label><input id="material" required placeholder="يوريا / بذور حنطة" /></div>
+        <div class="field"><label>الكمية</label><input id="qty" type="number" step="any" required /></div>
+        <div class="field"><label>المورد</label><input id="supplier" required /></div>
+        <div class="field"><label>مبلغ الشراء</label><input id="buyAmount" type="number" step="any" required /></div>
+        <div class="field"><label>الزبون</label><input id="customer" required /></div>
+        <div class="field"><label>مبلغ البيع</label><input id="sellAmount" type="number" step="any" required /></div>
+        <div class="field"><label>المدفوع</label><input id="paidAmount" type="number" step="any" required /></div>
+        <div class="field"><label>تاريخ التسديد</label><input id="dueDate" type="date" required /></div>
+        <div class="field" style="display:flex;align-items:flex-end;gap:8px;">
+          <button class="btn btn-gold" type="submit" id="saveBtn">حفظ الفاتورة</button>
+          <button class="btn btn-outline" type="button" id="cancelEditBtn" style="display:none;">إلغاء</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="toolbar no-print">
+        <input id="searchInput" class="btn-outline" style="padding:9px 14px;border-radius:10px;background:#060b16;color:#fff;min-width:240px;" placeholder="بحث بالمادة أو الزبون أو المورد..." />
+        <select id="statusFilter" style="padding:9px 14px;border-radius:10px;background:#060b16;color:#fff;border:1px solid var(--border);">
+          <option value="all">كل الحالات</option>
+          <option value="paid">مدفوعة</option>
+          <option value="partial">جزئية</option>
+          <option value="credit">آجلة</option>
+        </select>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>المادة</th>
+              <th>الكمية</th>
+              <th>المورد</th>
+              <th>الشراء</th>
+              <th>الزبون</th>
+              <th>البيع</th>
+              <th>الربح</th>
+              <th>المدفوع</th>
+              <th>المتبقي</th>
+              <th>الاستحقاق</th>
+              <th>الحالة</th>
+              <th class="no-print">إجراءات</th>
+            </tr>
+          </thead>
+          <tbody id="invoicesBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import {
+      getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import {
+      getFirestore, collection, addDoc, updateDoc, deleteDoc, doc,
+      onSnapshot, query, orderBy, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAjoX9Lu04Pj4zYk4wUu89sUl0wQNh-KKK",
+      authDomain: "grain-trade-20589.firebaseapp.com",
+      projectId: "grain-trade-20589",
+      storageBucket: "grain-trade-20589.firebasestorage.app",
+      messagingSenderId: "33252921272",
+      appId: "1:33252921272:web:687670b51850ed3889c94d"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    const authScreen = document.getElementById("authScreen");
+    const appScreen = document.getElementById("appScreen");
+    const authError = document.getElementById("authError");
+    const userBadge = document.getElementById("userBadge");
+
+    let unsubscribeInvoices = null;
+    let allInvoices = [];
+
+    function toAuthEmail(input) {
+      const clean = input.trim().toLowerCase();
+      return clean.includes("@") ? clean : `${clean}@gmail.com`;
+    }
+
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      authError.style.display = "none";
+      const email = toAuthEmail(document.getElementById("username").value);
+      const password = document.getElementById("password").value;
+      try {
+        await signInWithEmailAndPassword(auth, email, password);
+      } catch (err) {
+        authError.textContent = "بيانات الدخول غير صحيحة أو الحساب غير مفعّل.";
+        authError.style.display = "block";
+      }
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => signOut(auth));
+
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        authScreen.style.display = "none";
+        appScreen.style.display = "block";
+        userBadge.textContent = `الحساب: ${user.email}`;
+        startRealtimeInvoices();
+      } else {
+        if (unsubscribeInvoices) unsubscribeInvoices();
+        allInvoices = [];
+        renderAll();
+        appScreen.style.display = "none";
+        authScreen.style.display = "flex";
+      }
+    });
+
+    function startRealtimeInvoices() {
+      if (unsubscribeInvoices) unsubscribeInvoices();
+      const q = query(collection(db, "invoices"), orderBy("createdAt", "desc"));
+      unsubscribeInvoices = onSnapshot(q, (snap) => {
+        allInvoices = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        renderAll();
+      });
+    }
+
+    function computeStatus(sell, paid) {
+      if (paid >= sell && sell > 0) return "paid";
+      if (paid > 0) return "partial";
+      return "credit";
+    }
+
+    document.getElementById("invoiceForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const editId = document.getElementById("editId").value;
+      const buyAmount = Number(document.getElementById("buyAmount").value) || 0;
+      const sellAmount = Number(document.getElementById("sellAmount").value) || 0;
+      const paidAmount = Number(document.getElementById("paidAmount").value) || 0;
+
+      const payload = {
+        material: document.getElementById("material").value.trim(),
+        qty: Number(document.getElementById("qty").value) || 0,
+        supplier: document.getElementById("supplier").value.trim(),
+        buyAmount,
+        customer: document.getElementById("customer").value.trim(),
+        sellAmount,
+        profit: sellAmount - buyAmount,
+        paidAmount,
+        remaining: Math.max(0, sellAmount - paidAmount),
+        dueDate: document.getElementById("dueDate").value,
+        status: computeStatus(sellAmount, paidAmount),
+        updatedBy: auth.currentUser?.email || "",
+        updatedAt: serverTimestamp()
+      };
+
+      if (editId) {
+        await updateDoc(doc(db, "invoices", editId), payload);
+      } else {
+        payload.createdAt = serverTimestamp();
+        await addDoc(collection(db, "invoices"), payload);
+      }
+      resetForm();
+    });
+
+    function resetForm() {
+      document.getElementById("invoiceForm").reset();
+      document.getElementById("editId").value = "";
+      document.getElementById("formTitle").textContent = "إضافة فاتورة جديدة";
+      document.getElementById("saveBtn").textContent = "حفظ الفاتورة";
+      document.getElementById("cancelEditBtn").style.display = "none";
+    }
+    document.getElementById("cancelEditBtn").addEventListener("click", resetForm);
+
+    function renderAll() {
+      const term = document.getElementById("searchInput").value.trim().toLowerCase();
+      const statusFilter = document.getElementById("statusFilter").value;
+      const today = new Date().toISOString().slice(0, 10);
+
+      let sales = 0, purchases = 0, profit = 0, receivable = 0, overdue = 0;
+      for (const inv of allInvoices) {
+        sales += Number(inv.sellAmount || 0);
+        purchases += Number(inv.buyAmount || 0);
+        profit += Number(inv.profit || 0);
+        const rem = Number(inv.remaining || 0);
+        receivable += rem;
+        if (rem > 0 && inv.dueDate && inv.dueDate < today) overdue++;
+      }
+
+      const fmt = (n) => Number(n).toLocaleString("ar-IQ");
+      document.getElementById("kpiSales").textContent = fmt(sales);
+      document.getElementById("kpiPurchases").textContent = fmt(purchases);
+      document.getElementById("kpiProfit").textContent = fmt(profit);
+      document.getElementById("kpiShare").textContent = fmt((profit / 3).toFixed(0));
+      document.getElementById("kpiReceivable").textContent = fmt(receivable);
+      document.getElementById("kpiOverdue").textContent = overdue;
+
+      const filtered = allInvoices.filter(inv => {
+        const matchesStatus = statusFilter === "all" || inv.status === statusFilter;
+        const hay = `${inv.material || ""} ${inv.customer || ""} ${inv.supplier || ""}`.toLowerCase();
+        return matchesStatus && (!term || hay.includes(term));
+      });
+
+      const tbody = document.getElementById("invoicesBody");
+      tbody.innerHTML = filtered.map(inv => {
+        const isOverdue = Number(inv.remaining || 0) > 0 && inv.dueDate && inv.dueDate < today;
+        const tagMap = {
+          paid: `<span class="tag tag-paid">مدفوعة</span>`,
+          partial: `<span class="tag tag-partial">جزئية</span>`,
+          credit: `<span class="tag tag-credit">آجلة</span>`
+        };
+        return `
+          <tr class="${isOverdue ? "overdue-row" : ""}">
+            <td>${inv.material || ""}</td>
+            <td>${fmt(inv.qty || 0)}</td>
+            <td>${inv.supplier || ""}</td>
+            <td>${fmt(inv.buyAmount || 0)}</td>
+            <td>${inv.customer || ""}</td>
+            <td>${fmt(inv.sellAmount || 0)}</td>
+            <td>${fmt(inv.profit || 0)}</td>
+            <td>${fmt(inv.paidAmount || 0)}</td>
+            <td>${fmt(inv.remaining || 0)}</td>
+            <td>${inv.dueDate || ""}</td>
+            <td>${tagMap[inv.status] || tagMap.credit}</td>
+            <td class="no-print">
+              <button class="btn btn-outline" style="padding:5px 9px;font-size:12px;" onclick="window.editInvoice('${inv.id}')">تعديل</button>
+              <button class="btn btn-danger" style="padding:5px 9px;font-size:12px;" onclick="window.deleteInvoice('${inv.id}')">حذف</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    window.editInvoice = (id) => {
+      const inv = allInvoices.find(x => x.id === id);
+      if (!inv) return;
+      document.getElementById("editId").value = inv.id;
+      document.getElementById("material").value = inv.material || "";
+      document.getElementById("qty").value = inv.qty || 0;
+      document.getElementById("supplier").value = inv.supplier || "";
+      document.getElementById("buyAmount").value = inv.buyAmount || 0;
+      document.getElementById("customer").value = inv.customer || "";
+      document.getElementById("sellAmount").value = inv.sellAmount || 0;
+      document.getElementById("paidAmount").value = inv.paidAmount || 0;
+      document.getElementById("dueDate").value = inv.dueDate || "";
+      document.getElementById("formTitle").textContent = "تعديل الفاتورة";
+      document.getElementById("saveBtn").textContent = "تحديث";
+      document.getElementById("cancelEditBtn").style.display = "inline-block";
+    };
+
+    window.deleteInvoice = async (id) => {
+      if (confirm("هل أنت متأكد من حذف هذه الفاتورة؟")) {
+        await deleteDoc(doc(db, "invoices", id));
+      }
+    };
+
+    document.getElementById("searchInput").addEventListener("input", renderAll);
+    document.getElementById("statusFilter").addEventListener("change", renderAll);
+
+    document.getElementById("exportCsvBtn").addEventListener("click", () => {
+      const headers = ["المادة","الكمية","المورد","الشراء","الزبون","البيع","الربح","المدفوع","المتبقي","الاستحقاق","الحالة"];
+      const rows = allInvoices.map(i => [
+        i.material, i.qty, i.supplier, i.buyAmount, i.customer, i.sellAmount, i.profit, i.paidAmount, i.remaining, i.dueDate, i.status
+      ]);
+      const csv = "\uFEFF" + [headers, ...rows].map(r => r.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(",")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "grain-trade-invoices.csv";
+      a.click();
+    });
+  </script>
+</body>
+</html>
