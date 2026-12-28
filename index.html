@@ -3,199 +3,461 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>نظام محاسبة الشركاء — تجارة البذور والأسمدة</title>
+  <title>Grain Trade | نظام محاسبة الشركاء</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --navy-950: #060b16;
-      --navy-900: #0f172a;
-      --navy-800: #16223d;
-      --navy-700: #1e2f52;
+      /* النيلي الملكي */
+      --navy-950: #081229;
+      --navy-900: #0d1b3e;
+      --navy-800: #162a5b;
+      --navy-700: #1f3a7a;
+      /* الذهبي الملكي */
+      --gold-700: #9a6e07;
+      --gold-600: #b8860b;
       --gold-500: #d4af37;
-      --gold-400: #e5c458;
+      --gold-400: #e5c65c;
       --gold-soft: rgba(212, 175, 55, 0.14);
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --border: rgba(212, 175, 55, 0.25);
-      --danger: #ef4444;
-      --warning: #f59e0b;
-      --success: #10b981;
+      --gold-border: rgba(184, 134, 11, 0.28);
+      /* خلفية نهارية راقية */
+      --bg-day: #f4f6fb;
+      --surface: #ffffff;
+      --surface-alt: #f8f9fd;
+      --text-dark: #0f172a;
+      --text-muted: #5b677d;
+      --border-light: #e4e8f1;
+      /* حالات */
+      --success: #0d8a65;
+      --success-bg: #e7f6f1;
+      --warning: #b86e00;
+      --warning-bg: #fff5e3;
+      --danger: #c03232;
+      --danger-bg: #fdecec;
+      --shadow-sm: 0 4px 14px rgba(13, 27, 62, 0.05);
+      --shadow-md: 0 12px 32px rgba(13, 27, 62, 0.08);
+      --radius-lg: 18px;
+      --radius-md: 12px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Cairo', sans-serif;
-      background: radial-gradient(circle at top, #172544 0%, var(--navy-950) 65%);
-      color: var(--text-main);
+      background: var(--bg-day);
+      color: var(--text-dark);
       min-height: 100vh;
     }
 
-    /* شاشة الدخول */
+    /* ==================== شاشة تسجيل الدخول ==================== */
     #authScreen {
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 24px;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(212, 175, 55, 0.16), transparent 40%),
+        radial-gradient(circle at 85% 85%, rgba(13, 27, 62, 0.12), transparent 45%),
+        linear-gradient(135deg, #f8f9fd 0%, #edf1f8 100%);
     }
     .auth-card {
       width: 100%;
-      max-width: 420px;
-      background: linear-gradient(180deg, rgba(22,34,61,0.96), rgba(15,23,42,0.98));
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 32px 26px;
-      box-shadow: 0 24px 60px rgba(0,0,0,0.55);
+      max-width: 440px;
+      background: var(--surface);
+      border: 1px solid var(--gold-border);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(13, 27, 62, 0.14);
     }
-    .brand-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--gold-soft);
-      color: var(--gold-400);
-      border: 1px solid var(--border);
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-      margin-bottom: 14px;
+    .auth-header {
+      background: linear-gradient(135deg, var(--navy-950), var(--navy-800));
+      padding: 28px 28px 24px;
+      text-align: center;
+      border-bottom: 3px solid var(--gold-500);
     }
-    .auth-card h1 { font-size: 23px; font-weight: 800; margin-bottom: 6px; }
-    .auth-card p { color: var(--text-muted); font-size: 14px; margin-bottom: 22px; }
+    .auth-logo {
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 12px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--gold-400), var(--gold-600));
+      color: var(--navy-950);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 22px;
+      box-shadow: 0 8px 20px rgba(212, 175, 55, 0.35);
+    }
+    .auth-header h1 { color: #ffffff; font-size: 22px; font-weight: 800; }
+    .auth-header p { color: #cbd5e1; font-size: 13px; margin-top: 4px; }
+    .auth-body { padding: 28px; }
 
     .field { margin-bottom: 14px; }
-    .field label { display: block; font-size: 13px; color: var(--gold-400); margin-bottom: 6px; font-weight: 700; }
+    .field label {
+      display: block;
+      font-size: 13px;
+      color: var(--navy-900);
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
     .field input, .field select {
       width: 100%;
-      padding: 12px 14px;
-      border-radius: 12px;
-      border: 1px solid rgba(148,163,184,0.28);
-      background: var(--navy-950);
-      color: var(--text-main);
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-light);
+      background: var(--surface-alt);
+      color: var(--text-dark);
       font-family: inherit;
       font-size: 14px;
       outline: none;
+      transition: 0.2s ease;
     }
-    .field input:focus, .field select:focus { border-color: var(--gold-500); }
+    .field input:focus, .field select:focus {
+      border-color: var(--gold-600);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.16);
+    }
 
     .btn {
       border: none;
-      border-radius: 12px;
-      padding: 11px 16px;
+      border-radius: var(--radius-md);
+      padding: 11px 18px;
       font-family: inherit;
       font-weight: 700;
       font-size: 14px;
       cursor: pointer;
       transition: 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
     }
+    .btn-royal {
+      background: linear-gradient(135deg, var(--navy-900), var(--navy-700));
+      color: #fff;
+      border: 1px solid var(--navy-900);
+    }
+    .btn-royal:hover { filter: brightness(1.08); }
     .btn-gold {
-      background: linear-gradient(135deg, var(--gold-500), var(--gold-400));
+      background: linear-gradient(135deg, var(--gold-500), var(--gold-600));
       color: var(--navy-950);
-      width: 100%;
+      box-shadow: 0 6px 16px rgba(184, 134, 11, 0.24);
     }
-    .btn-gold:hover { filter: brightness(1.06); }
+    .btn-gold:hover { filter: brightness(1.05); }
     .btn-outline {
-      background: transparent;
-      color: var(--gold-400);
-      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--navy-900);
+      border: 1.5px solid var(--gold-border);
     }
-    .btn-danger {
-      background: rgba(239,68,68,0.16);
-      color: #fca5a5;
-      border: 1px solid rgba(239,68,68,0.35);
+    .btn-outline:hover { background: var(--gold-soft); }
+    .btn-danger-soft {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid rgba(192, 50, 50, 0.22);
     }
+    .btn-danger-soft:hover { background: #fad7d7; }
+
     .error-msg {
       margin-top: 12px;
-      color: #fca5a5;
-      background: rgba(239,68,68,0.14);
-      border: 1px solid rgba(239,68,68,0.3);
+      color: var(--danger);
+      background: var(--danger-bg);
+      border: 1px solid rgba(192, 50, 50, 0.25);
       padding: 10px 12px;
       border-radius: 10px;
       font-size: 13px;
       display: none;
     }
 
-    /* التطبيق الرئيسي */
-    #appScreen { display: none; padding: 20px; max-width: 1280px; margin: 0 auto; }
+    /* ==================== هيكل التطبيق النهاري ==================== */
+    #appScreen { display: none; min-height: 100vh; }
+    .layout {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      min-height: 100vh;
+    }
+
+    /* القائمة الجانبية النيلية الملكية */
+    .sidebar {
+      background: linear-gradient(180deg, var(--navy-950) 0%, var(--navy-900) 100%);
+      color: #fff;
+      padding: 22px 16px;
+      display: flex;
+      flex-direction: column;
+      border-left: 3px solid var(--gold-500);
+      position: sticky;
+      top: 0;
+      height: 100vh;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 6px 8px 20px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+      margin-bottom: 18px;
+    }
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--gold-400), var(--gold-600));
+      color: var(--navy-950);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .brand h2 { font-size: 16px; font-weight: 800; color: var(--gold-400); line-height: 1.2; }
+    .brand span { font-size: 11px; color: #cbd5e1; }
+
+    .nav-list { display: flex; flex-direction: column; gap: 8px; }
+    .nav-btn {
+      width: 100%;
+      background: transparent;
+      color: #dbe4f3;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: right;
+      transition: 0.2s ease;
+    }
+    .nav-btn:hover {
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+    }
+    .nav-btn.active {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.22), rgba(212, 175, 55, 0.08));
+      border-color: var(--gold-500);
+      color: var(--gold-400);
+    }
+    .sidebar-footer {
+      margin-top: auto;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 12px;
+      color: #94a3b8;
+      text-align: center;
+    }
+
+    /* المحتوى الرئيسي */
+    .main {
+      padding: 20px 26px 36px;
+      min-width: 0;
+    }
     .topbar {
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      border-top: 3px solid var(--gold-500);
+      border-radius: var(--radius-lg);
+      padding: 16px 22px;
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
       align-items: center;
       justify-content: space-between;
-      background: var(--navy-900);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 16px 20px;
-      margin-bottom: 20px;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 22px;
     }
-    .topbar-title h2 { font-size: 20px; font-weight: 800; color: var(--gold-400); }
-    .topbar-title span { font-size: 13px; color: var(--text-muted); }
-    .topbar-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .topbar-title h1 { font-size: 20px; font-weight: 800; color: var(--navy-900); }
+    .topbar-title p { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+    .topbar-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .user-pill {
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      color: var(--navy-900);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
 
+    /* الأقسام */
+    .view-section { display: none; animation: fadeIn 0.22s ease; }
+    .view-section.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* بطاقات المؤشرات */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
       gap: 14px;
-      margin-bottom: 20px;
+      margin-bottom: 22px;
     }
     .kpi {
-      background: var(--navy-900);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      overflow: hidden;
     }
-    .kpi .label { font-size: 12px; color: var(--text-muted); margin-bottom: 6px; }
-    .kpi .value { font-size: 21px; font-weight: 800; color: var(--text-main); }
-    .kpi.gold .value { color: var(--gold-400); }
+    .kpi::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 5px;
+      height: 100%;
+      background: var(--navy-900);
+    }
+    .kpi.gold-accent::before { background: linear-gradient(180deg, var(--gold-400), var(--gold-600)); }
+    .kpi.danger-accent::before { background: var(--danger); }
+    .kpi .label { font-size: 12px; color: var(--text-muted); font-weight: 700; margin-bottom: 6px; }
+    .kpi .value { font-size: 22px; font-weight: 800; color: var(--navy-900); }
+    .kpi.gold-accent .value { color: var(--gold-700); }
+    .kpi.danger-accent .value { color: var(--danger); }
 
+    /* اللوحات */
     .panel {
-      background: var(--navy-900);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 20px;
-      margin-bottom: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 22px;
     }
-    .panel h3 { font-size: 16px; font-weight: 800; color: var(--gold-400); margin-bottom: 14px; }
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .panel-header h3 {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--navy-900);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .panel-header h3::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold-500);
+      display: inline-block;
+    }
 
     .form-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
       gap: 12px;
     }
     .toolbar {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      justify-content: space-between;
-      margin-bottom: 14px;
+      align-items: center;
     }
-    .table-wrap { overflow-x: auto; }
+    .search-box, .filter-select {
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-light);
+      background: var(--surface-alt);
+      color: var(--text-dark);
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+    }
+    .search-box { min-width: 230px; }
+    .search-box:focus, .filter-select:focus { border-color: var(--gold-600); background: #fff; }
+
+    /* الجداول الملكية */
+    .table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--border-light); }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
     th, td {
-      padding: 11px 10px;
-      border-bottom: 1px solid rgba(148,163,184,0.16);
+      padding: 12px 12px;
       text-align: right;
       white-space: nowrap;
+      border-bottom: 1px solid var(--border-light);
     }
-    th { color: var(--gold-400); background: rgba(15,23,42,0.7); font-weight: 800; }
+    thead th {
+      background: var(--navy-900);
+      color: var(--gold-400);
+      font-weight: 700;
+    }
+    tbody tr:hover { background: #f8faff; }
+    tbody tr.overdue-row { background: var(--danger-bg); }
+    tbody tr.overdue-row:hover { background: #fbdcdc; }
+
     .tag {
-      padding: 4px 10px;
+      padding: 4px 11px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 700;
       display: inline-block;
     }
-    .tag-paid { background: rgba(16,185,129,0.18); color: #6ee7b7; }
-    .tag-partial { background: rgba(245,158,11,0.18); color: #fcd34d; }
-    .tag-credit { background: rgba(239,68,68,0.18); color: #fca5a5; }
-    .overdue-row { background: rgba(239,68,68,0.08); }
+    .tag-paid { background: var(--success-bg); color: var(--success); }
+    .tag-partial { background: var(--warning-bg); color: var(--warning); }
+    .tag-credit { background: var(--danger-bg); color: var(--danger); }
 
-    @media print {
-      .no-print { display: none !important; }
-      body { background: #fff; color: #000; }
-      .panel, .kpi, .topbar { border-color: #ccc; background: #fff; color: #000; }
+    /* التقارير */
+    .report-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .report-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--gold-border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .report-card h4 { color: var(--navy-900); font-size: 15px; font-weight: 800; margin-bottom: 12px; }
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--border-light);
+      font-size: 13px;
+    }
+    .stat-row:last-child { border-bottom: none; }
+    .stat-row strong { color: var(--navy-900); }
+    .progress-bar {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--navy-900), var(--gold-500));
+      width: 0%;
+      transition: width 0.35s ease;
+    }
+
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar {
+        position: static;
+        height: auto;
+        border-left: none;
+        border-bottom: 3px solid var(--gold-500);
+        padding: 14px;
+      }
+      .nav-list { flex-direction: row; flex-wrap: wrap; }
+      .nav-btn { width: auto; flex: 1 1 45%; justify-content: center; padding: 10px; }
+      .sidebar-footer { display: none; }
+      .main { padding: 14px; }
     }
   </style>
 </head>
@@ -204,99 +466,222 @@
   <!-- شاشة تسجيل الدخول -->
   <section id="authScreen">
     <div class="auth-card">
-      <div class="brand-badge">Grain Trade • نظام الشركاء</div>
-      <h1>تسجيل الدخول</h1>
-      <p>أدخل اسم المستخدم وكلمة المرور للوصول إلى السجلات المحاسبية.</p>
-      <form id="loginForm">
-        <div class="field">
-          <label for="username">اسم المستخدم</label>
-          <input id="username" type="text" required autocomplete="username" placeholder="مثال: trt1980" />
-        </div>
-        <div class="field">
-          <label for="password">كلمة المرور</label>
-          <input id="password" type="password" required autocomplete="current-password" placeholder="••••••••" />
-        </div>
-        <button class="btn btn-gold" type="submit">دخول آمن</button>
-        <div id="authError" class="error-msg"></div>
-      </form>
+      <div class="auth-header">
+        <div class="auth-logo">GT</div>
+        <h1>Grain Trade</h1>
+        <p>النظام المحاسبي الملكي لتجارة البذور والأسمدة</p>
+      </div>
+      <div class="auth-body">
+        <form id="loginForm">
+          <div class="field">
+            <label for="username">اسم المستخدم أو البريد الإلكتروني</label>
+            <input id="username" type="text" required autocomplete="username" placeholder="مثال: trt1980" />
+          </div>
+          <div class="field">
+            <label for="password">كلمة المرور</label>
+            <input id="password" type="password" required autocomplete="current-password" placeholder="••••••••" />
+          </div>
+          <button class="btn btn-gold" type="submit" style="width:100%;margin-top:6px;">دخول آمن للنظام</button>
+          <div id="authError" class="error-msg"></div>
+        </form>
+      </div>
     </div>
   </section>
 
-  <!-- لوحة النظام بعد تسجيل الدخول -->
-  <main id="appScreen">
-    <header class="topbar">
-      <div class="topbar-title">
-        <h2>سجل البذور والأسمدة </h2>
-        <span id="userBadge">متصل</span>
-      </div>
-      <div class="topbar-actions no-print">
-        <button class="btn btn-outline" id="exportCsvBtn">تصدير CSV</button>
-        <button class="btn btn-outline" onclick="window.print()">طباعة</button>
-        <button class="btn btn-danger" id="logoutBtn">تسجيل خروج</button>
-      </div>
-    </header>
-
-    <section class="kpi-grid">
-      <div class="kpi"><div class="label">إجمالي المبيعات</div><div class="value" id="kpiSales">0</div></div>
-      <div class="kpi"><div class="label">إجمالي المشتريات</div><div class="value" id="kpiPurchases">0</div></div>
-      <div class="kpi gold"><div class="label">صافي الأرباح</div><div class="value" id="kpiProfit">0</div></div>
-      <div class="kpi gold"><div class="label">حصة كل شريك (÷3)</div><div class="value" id="kpiShare">0</div></div>
-      <div class="kpi"><div class="label">ديون لنا (متبقي الزبائن)</div><div class="value" id="kpiReceivable">0</div></div>
-      <div class="kpi"><div class="label">تنبيهات التأخير</div><div class="value" id="kpiOverdue">0</div></div>
-    </section>
-
-    <section class="panel no-print">
-      <h3 id="formTitle">إضافة فاتورة جديدة</h3>
-      <form id="invoiceForm" class="form-grid">
-        <input type="hidden" id="editId" />
-        <div class="field"><label>المادة</label><input id="material" required placeholder="يوريا / بذور حنطة" /></div>
-        <div class="field"><label>الكمية</label><input id="qty" type="number" step="any" required /></div>
-        <div class="field"><label>المورد</label><input id="supplier" required /></div>
-        <div class="field"><label>مبلغ الشراء</label><input id="buyAmount" type="number" step="any" required /></div>
-        <div class="field"><label>الزبون</label><input id="customer" required /></div>
-        <div class="field"><label>مبلغ البيع</label><input id="sellAmount" type="number" step="any" required /></div>
-        <div class="field"><label>المدفوع</label><input id="paidAmount" type="number" step="any" required /></div>
-        <div class="field"><label>تاريخ التسديد</label><input id="dueDate" type="date" required /></div>
-        <div class="field" style="display:flex;align-items:flex-end;gap:8px;">
-          <button class="btn btn-gold" type="submit" id="saveBtn">حفظ الفاتورة</button>
-          <button class="btn btn-outline" type="button" id="cancelEditBtn" style="display:none;">إلغاء</button>
+  <!-- واجهة التطبيق الرئيسية -->
+  <div id="appScreen">
+    <div class="layout">
+      <!-- القائمة الجانبية -->
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-icon">GT</div>
+          <div>
+            <h2>Grain Trade</h2>
+            <span>إدارة الشركاء الثلاثة</span>
+          </div>
         </div>
-      </form>
-    </section>
 
-    <section class="panel">
-      <div class="toolbar no-print">
-        <input id="searchInput" class="btn-outline" style="padding:9px 14px;border-radius:10px;background:#060b16;color:#fff;min-width:240px;" placeholder="بحث بالمادة أو الزبون أو المورد..." />
-        <select id="statusFilter" style="padding:9px 14px;border-radius:10px;background:#060b16;color:#fff;border:1px solid var(--border);">
-          <option value="all">كل الحالات</option>
-          <option value="paid">مدفوعة</option>
-          <option value="partial">جزئية</option>
-          <option value="credit">آجلة</option>
-        </select>
-      </div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>المادة</th>
-              <th>الكمية</th>
-              <th>المورد</th>
-              <th>الشراء</th>
-              <th>الزبون</th>
-              <th>البيع</th>
-              <th>الربح</th>
-              <th>المدفوع</th>
-              <th>المتبقي</th>
-              <th>الاستحقاق</th>
-              <th>الحالة</th>
-              <th class="no-print">إجراءات</th>
-            </tr>
-          </thead>
-          <tbody id="invoicesBody"></tbody>
-        </table>
-      </div>
-    </section>
-  </main>
+        <nav class="nav-list">
+          <button class="nav-btn active" data-view="homeView">الصفحة الرئيسية</button>
+          <button class="nav-btn" data-view="suppliersView">الموردون</button>
+          <button class="nav-btn" data-view="customersView">الزبائن</button>
+          <button class="nav-btn" data-view="reportsView">التقارير</button>
+        </nav>
+
+        <div class="sidebar-footer">
+          مزامنة لحظية أونلاين<br>مع قاعدة بيانات المشروع
+        </div>
+      </aside>
+
+      <!-- المحتوى -->
+      <main class="main">
+        <header class="topbar">
+          <div class="topbar-title">
+            <h1 id="pageTitle">الصفحة الرئيسية</h1>
+            <p id="pageSubtitle">إضافة الفواتير ومتابعة الأرصدة اليومية لحظياً</p>
+          </div>
+          <div class="topbar-right">
+            <span class="user-pill" id="userBadge">متصل</span>
+            <button class="btn btn-danger-soft" id="logoutBtn">تسجيل خروج</button>
+          </div>
+        </header>
+
+        <!-- ===== 1. الصفحة الرئيسية ===== -->
+        <section id="homeView" class="view-section active">
+          <div class="kpi-grid">
+            <div class="kpi"><div class="label">إجمالي المبيعات</div><div class="value" id="kpiSales">0</div></div>
+            <div class="kpi"><div class="label">إجمالي المشتريات</div><div class="value" id="kpiPurchases">0</div></div>
+            <div class="kpi gold-accent"><div class="label">صافي الأرباح</div><div class="value" id="kpiProfit">0</div></div>
+            <div class="kpi gold-accent"><div class="label">حصة كل شريك (÷3)</div><div class="value" id="kpiShare">0</div></div>
+            <div class="kpi"><div class="label">ديون لنا (متبقي الزبائن)</div><div class="value" id="kpiReceivable">0</div></div>
+            <div class="kpi danger-accent"><div class="label">فواتير متأخرة</div><div class="value" id="kpiOverdue">0</div></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h3 id="formTitle">إضافة فاتورة جديدة</h3>
+            </div>
+            <form id="invoiceForm" class="form-grid">
+              <input type="hidden" id="editId" />
+              <div class="field"><label>المادة</label><input id="material" required placeholder="يوريا / بذور حنطة" /></div>
+              <div class="field"><label>الكمية</label><input id="qty" type="number" step="any" required placeholder="0" /></div>
+              <div class="field"><label>المورد</label><input id="supplier" required placeholder="اسم المورد" /></div>
+              <div class="field"><label>مبلغ الشراء</label><input id="buyAmount" type="number" step="any" required placeholder="0" /></div>
+              <div class="field"><label>الزبون</label><input id="customer" required placeholder="اسم الزبون" /></div>
+              <div class="field"><label>مبلغ البيع</label><input id="sellAmount" type="number" step="any" required placeholder="0" /></div>
+              <div class="field"><label>المبلغ المدفوع</label><input id="paidAmount" type="number" step="any" required placeholder="0" /></div>
+              <div class="field"><label>تاريخ التسديد</label><input id="dueDate" type="date" required /></div>
+              <div class="field" style="display:flex;align-items:flex-end;gap:8px;">
+                <button class="btn btn-gold" type="submit" id="saveBtn" style="flex:1;">حفظ الفاتورة</button>
+                <button class="btn btn-outline" type="button" id="cancelEditBtn" style="display:none;">إلغاء</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h3>سجل الفواتير</h3>
+              <div class="toolbar">
+                <input id="searchInput" class="search-box" placeholder="بحث بالمادة أو الزبون أو المورد..." />
+                <select id="statusFilter" class="filter-select">
+                  <option value="all">كل الحالات</option>
+                  <option value="paid">مدفوعة</option>
+                  <option value="partial">جزئية</option>
+                  <option value="credit">آجلة</option>
+                </select>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>المادة</th>
+                    <th>الكمية</th>
+                    <th>المورد</th>
+                    <th>الشراء</th>
+                    <th>الزبون</th>
+                    <th>البيع</th>
+                    <th>الربح</th>
+                    <th>المدفوع</th>
+                    <th>المتبقي</th>
+                    <th>الاستحقاق</th>
+                    <th>الحالة</th>
+                    <th>إجراءات</th>
+                  </tr>
+                </thead>
+                <tbody id="invoicesBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== 2. الموردون ===== -->
+        <section id="suppliersView" class="view-section">
+          <div class="panel">
+            <div class="panel-header">
+              <h3>ملخص الموردين</h3>
+              <input id="supplierSearch" class="search-box" placeholder="بحث باسم المورد..." />
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>المورد</th>
+                    <th>عدد الفواتير</th>
+                    <th>إجمالي الكميات</th>
+                    <th>إجمالي المشتريات</th>
+                    <th>إجمالي مبيعات مواده</th>
+                    <th>صافي الربح المحقق</th>
+                  </tr>
+                </thead>
+                <tbody id="suppliersBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== 3. الزبائن ===== -->
+        <section id="customersView" class="view-section">
+          <div class="panel">
+            <div class="panel-header">
+              <h3>حسابات الزبائن والذمم</h3>
+              <input id="customerSearch" class="search-box" placeholder="بحث باسم الزبون..." />
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>الزبون</th>
+                    <th>عدد الفواتير</th>
+                    <th>إجمالي المشتريات</th>
+                    <th>المدفوع</th>
+                    <th>المتبقي (الذمة)</th>
+                    <th>الحالة</th>
+                  </tr>
+                </thead>
+                <tbody id="customersBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== 4. التقارير ===== -->
+        <section id="reportsView" class="view-section">
+          <div class="panel">
+            <div class="panel-header">
+              <h3>التقرير المالي الشامل للشركاء</h3>
+            </div>
+            <div class="report-grid">
+              <div class="report-card">
+                <h4>الملخص المالي العام</h4>
+                <div class="stat-row"><span>عدد الفواتير الكلي</span><strong id="repCount">0</strong></div>
+                <div class="stat-row"><span>إجمالي المبيعات</span><strong id="repSales">0</strong></div>
+                <div class="stat-row"><span>إجمالي المشتريات</span><strong id="repPurchases">0</strong></div>
+                <div class="stat-row"><span>صافي الأرباح</span><strong id="repProfit" style="color:var(--gold-700);">0</strong></div>
+                <div class="stat-row"><span>حصة كل شريك (÷3)</span><strong id="repShare" style="color:var(--gold-700);">0</strong></div>
+              </div>
+
+              <div class="report-card">
+                <h4>تحليل التحصيل والديون</h4>
+                <div class="stat-row"><span>إجمالي المحصّل</span><strong id="repPaid">0</strong></div>
+                <div class="stat-row"><span>إجمالي المتبقي</span><strong id="repRemaining" style="color:var(--danger);">0</strong></div>
+                <div class="stat-row"><span>نسبة التحصيل</span><strong id="repCollectionRate">0%</strong></div>
+                <div class="progress-bar"><div class="progress-fill" id="collectionBar"></div></div>
+              </div>
+
+              <div class="report-card">
+                <h4>توزيع حالات الفواتير</h4>
+                <div class="stat-row"><span>فواتير مدفوعة بالكامل</span><strong id="repPaidCount">0</strong></div>
+                <div class="stat-row"><span>فواتير مدفوعة جزئياً</span><strong id="repPartialCount">0</strong></div>
+                <div class="stat-row"><span>فواتير آجلة</span><strong id="repCreditCount">0</strong></div>
+                <div class="stat-row"><span>فواتير متأخرة عن السداد</span><strong id="repOverdueCount" style="color:var(--danger);">0</strong></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
@@ -329,6 +714,28 @@
     let unsubscribeInvoices = null;
     let allInvoices = [];
 
+    const fmt = (n) => Number(n || 0).toLocaleString("ar-IQ");
+
+    // التنقل بين الأقسام
+    const viewMeta = {
+      homeView: { title: "الصفحة الرئيسية", sub: "إضافة الفواتير ومتابعة الأرصدة اليومية لحظياً" },
+      suppliersView: { title: "الموردون", sub: "ملخص المشتريات والأرباح المحققة لكل مورد" },
+      customersView: { title: "الزبائن", sub: "متابعة حسابات الزبائن والمدفوع والذمم المتبقية" },
+      reportsView: { title: "التقارير", sub: "تحليل الأرباح وحصص الشركاء ونسب التحصيل" }
+    };
+
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.view;
+        document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.querySelectorAll(".view-section").forEach(sec => sec.classList.remove("active"));
+        document.getElementById(target).classList.add("active");
+        document.getElementById("pageTitle").textContent = viewMeta[target].title;
+        document.getElementById("pageSubtitle").textContent = viewMeta[target].sub;
+      });
+    });
+
     function toAuthEmail(input) {
       const clean = input.trim().toLowerCase();
       return clean.includes("@") ? clean : `${clean}@gmail.com`;
@@ -353,7 +760,7 @@
       if (user) {
         authScreen.style.display = "none";
         appScreen.style.display = "block";
-        userBadge.textContent = `الحساب: ${user.email}`;
+        userBadge.textContent = user.email;
         startRealtimeInvoices();
       } else {
         if (unsubscribeInvoices) unsubscribeInvoices();
@@ -425,17 +832,23 @@
       const statusFilter = document.getElementById("statusFilter").value;
       const today = new Date().toISOString().slice(0, 10);
 
-      let sales = 0, purchases = 0, profit = 0, receivable = 0, overdue = 0;
+      let sales = 0, purchases = 0, profit = 0, paidTotal = 0, receivable = 0, overdue = 0;
+      let paidCount = 0, partialCount = 0, creditCount = 0;
+
       for (const inv of allInvoices) {
         sales += Number(inv.sellAmount || 0);
         purchases += Number(inv.buyAmount || 0);
         profit += Number(inv.profit || 0);
+        paidTotal += Number(inv.paidAmount || 0);
         const rem = Number(inv.remaining || 0);
         receivable += rem;
         if (rem > 0 && inv.dueDate && inv.dueDate < today) overdue++;
+        if (inv.status === "paid") paidCount++;
+        else if (inv.status === "partial") partialCount++;
+        else creditCount++;
       }
 
-      const fmt = (n) => Number(n).toLocaleString("ar-IQ");
+      // تحديث مؤشرات الرئيسية
       document.getElementById("kpiSales").textContent = fmt(sales);
       document.getElementById("kpiPurchases").textContent = fmt(purchases);
       document.getElementById("kpiProfit").textContent = fmt(profit);
@@ -443,37 +856,115 @@
       document.getElementById("kpiReceivable").textContent = fmt(receivable);
       document.getElementById("kpiOverdue").textContent = overdue;
 
+      // تحديث جدول الفواتير
       const filtered = allInvoices.filter(inv => {
         const matchesStatus = statusFilter === "all" || inv.status === statusFilter;
         const hay = `${inv.material || ""} ${inv.customer || ""} ${inv.supplier || ""}`.toLowerCase();
         return matchesStatus && (!term || hay.includes(term));
       });
 
-      const tbody = document.getElementById("invoicesBody");
-      tbody.innerHTML = filtered.map(inv => {
+      const tagMap = {
+        paid: `<span class="tag tag-paid">مدفوعة</span>`,
+        partial: `<span class="tag tag-partial">جزئية</span>`,
+        credit: `<span class="tag tag-credit">آجلة</span>`
+      };
+
+      document.getElementById("invoicesBody").innerHTML = filtered.map(inv => {
         const isOverdue = Number(inv.remaining || 0) > 0 && inv.dueDate && inv.dueDate < today;
-        const tagMap = {
-          paid: `<span class="tag tag-paid">مدفوعة</span>`,
-          partial: `<span class="tag tag-partial">جزئية</span>`,
-          credit: `<span class="tag tag-credit">آجلة</span>`
-        };
         return `
           <tr class="${isOverdue ? "overdue-row" : ""}">
-            <td>${inv.material || ""}</td>
-            <td>${fmt(inv.qty || 0)}</td>
+            <td><strong>${inv.material || ""}</strong></td>
+            <td>${fmt(inv.qty)}</td>
             <td>${inv.supplier || ""}</td>
-            <td>${fmt(inv.buyAmount || 0)}</td>
+            <td>${fmt(inv.buyAmount)}</td>
             <td>${inv.customer || ""}</td>
-            <td>${fmt(inv.sellAmount || 0)}</td>
-            <td>${fmt(inv.profit || 0)}</td>
-            <td>${fmt(inv.paidAmount || 0)}</td>
-            <td>${fmt(inv.remaining || 0)}</td>
+            <td>${fmt(inv.sellAmount)}</td>
+            <td style="color:var(--gold-700);font-weight:700;">${fmt(inv.profit)}</td>
+            <td>${fmt(inv.paidAmount)}</td>
+            <td style="color:${Number(inv.remaining || 0) > 0 ? "var(--danger)" : "var(--success)"};font-weight:700;">${fmt(inv.remaining)}</td>
             <td>${inv.dueDate || ""}</td>
             <td>${tagMap[inv.status] || tagMap.credit}</td>
-            <td class="no-print">
-              <button class="btn btn-outline" style="padding:5px 9px;font-size:12px;" onclick="window.editInvoice('${inv.id}')">تعديل</button>
-              <button class="btn btn-danger" style="padding:5px 9px;font-size:12px;" onclick="window.deleteInvoice('${inv.id}')">حذف</button>
+            <td>
+              <button class="btn btn-outline" style="padding:5px 10px;font-size:12px;" onclick="window.editInvoice('${inv.id}')">تعديل</button>
+              <button class="btn btn-danger-soft" style="padding:5px 10px;font-size:12px;" onclick="window.deleteInvoice('${inv.id}')">حذف</button>
             </td>
+          </tr>
+        `;
+      }).join("");
+
+      renderSuppliers();
+      renderCustomers(today);
+
+      // تحديث التقارير
+      const rate = sales > 0 ? Math.min(100, Math.round((paidTotal / sales) * 100)) : 0;
+      document.getElementById("repCount").textContent = allInvoices.length;
+      document.getElementById("repSales").textContent = fmt(sales);
+      document.getElementById("repPurchases").textContent = fmt(purchases);
+      document.getElementById("repProfit").textContent = fmt(profit);
+      document.getElementById("repShare").textContent = fmt((profit / 3).toFixed(0));
+      document.getElementById("repPaid").textContent = fmt(paidTotal);
+      document.getElementById("repRemaining").textContent = fmt(receivable);
+      document.getElementById("repCollectionRate").textContent = `${rate}%`;
+      document.getElementById("collectionBar").style.width = `${rate}%`;
+      document.getElementById("repPaidCount").textContent = paidCount;
+      document.getElementById("repPartialCount").textContent = partialCount;
+      document.getElementById("repCreditCount").textContent = creditCount;
+      document.getElementById("repOverdueCount").textContent = overdue;
+    }
+
+    function renderSuppliers() {
+      const q = document.getElementById("supplierSearch").value.trim().toLowerCase();
+      const map = new Map();
+      for (const inv of allInvoices) {
+        const name = (inv.supplier || "غير محدد").trim();
+        if (!map.has(name)) map.set(name, { name, count: 0, qty: 0, buy: 0, sell: 0, profit: 0 });
+        const s = map.get(name);
+        s.count++;
+        s.qty += Number(inv.qty || 0);
+        s.buy += Number(inv.buyAmount || 0);
+        s.sell += Number(inv.sellAmount || 0);
+        s.profit += Number(inv.profit || 0);
+      }
+      const rows = [...map.values()].filter(s => !q || s.name.toLowerCase().includes(q));
+      document.getElementById("suppliersBody").innerHTML = rows.map(s => `
+        <tr>
+          <td><strong>${s.name}</strong></td>
+          <td>${s.count}</td>
+          <td>${fmt(s.qty)}</td>
+          <td>${fmt(s.buy)}</td>
+          <td>${fmt(s.sell)}</td>
+          <td style="color:var(--gold-700);font-weight:700;">${fmt(s.profit)}</td>
+        </tr>
+      `).join("");
+    }
+
+    function renderCustomers(today) {
+      const q = document.getElementById("customerSearch").value.trim().toLowerCase();
+      const map = new Map();
+      for (const inv of allInvoices) {
+        const name = (inv.customer || "غير محدد").trim();
+        if (!map.has(name)) map.set(name, { name, count: 0, sell: 0, paid: 0, rem: 0, overdue: false });
+        const c = map.get(name);
+        c.count++;
+        c.sell += Number(inv.sellAmount || 0);
+        c.paid += Number(inv.paidAmount || 0);
+        const r = Number(inv.remaining || 0);
+        c.rem += r;
+        if (r > 0 && inv.dueDate && inv.dueDate < today) c.overdue = true;
+      }
+      const rows = [...map.values()].filter(c => !q || c.name.toLowerCase().includes(q));
+      document.getElementById("customersBody").innerHTML = rows.map(c => {
+        let badge = `<span class="tag tag-paid">مسدّد</span>`;
+        if (c.overdue) badge = `<span class="tag tag-credit">متأخر</span>`;
+        else if (c.rem > 0) badge = `<span class="tag tag-partial">بذمته رصيد</span>`;
+        return `
+          <tr class="${c.overdue ? "overdue-row" : ""}">
+            <td><strong>${c.name}</strong></td>
+            <td>${c.count}</td>
+            <td>${fmt(c.sell)}</td>
+            <td>${fmt(c.paid)}</td>
+            <td style="font-weight:700;color:${c.rem > 0 ? "var(--danger)" : "var(--success)"};">${fmt(c.rem)}</td>
+            <td>${badge}</td>
           </tr>
         `;
       }).join("");
@@ -482,6 +973,7 @@
     window.editInvoice = (id) => {
       const inv = allInvoices.find(x => x.id === id);
       if (!inv) return;
+      document.querySelector('.nav-btn[data-view="homeView"]').click();
       document.getElementById("editId").value = inv.id;
       document.getElementById("material").value = inv.material || "";
       document.getElementById("qty").value = inv.qty || 0;
@@ -492,8 +984,9 @@
       document.getElementById("paidAmount").value = inv.paidAmount || 0;
       document.getElementById("dueDate").value = inv.dueDate || "";
       document.getElementById("formTitle").textContent = "تعديل الفاتورة";
-      document.getElementById("saveBtn").textContent = "تحديث";
-      document.getElementById("cancelEditBtn").style.display = "inline-block";
+      document.getElementById("saveBtn").textContent = "تحديث الفاتورة";
+      document.getElementById("cancelEditBtn").style.display = "inline-flex";
+      window.scrollTo({ top: 0, behavior: "smooth" });
     };
 
     window.deleteInvoice = async (id) => {
@@ -504,18 +997,9 @@
 
     document.getElementById("searchInput").addEventListener("input", renderAll);
     document.getElementById("statusFilter").addEventListener("change", renderAll);
-
-    document.getElementById("exportCsvBtn").addEventListener("click", () => {
-      const headers = ["المادة","الكمية","المورد","الشراء","الزبون","البيع","الربح","المدفوع","المتبقي","الاستحقاق","الحالة"];
-      const rows = allInvoices.map(i => [
-        i.material, i.qty, i.supplier, i.buyAmount, i.customer, i.sellAmount, i.profit, i.paidAmount, i.remaining, i.dueDate, i.status
-      ]);
-      const csv = "\uFEFF" + [headers, ...rows].map(r => r.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(",")).join("\n");
-      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "grain-trade-invoices.csv";
-      a.click();
+    document.getElementById("supplierSearch").addEventListener("input", renderSuppliers);
+    document.getElementById("customerSearch").addEventListener("input", () => {
+      renderCustomers(new Date().toISOString().slice(0, 10));
     });
   </script>
 </body>
