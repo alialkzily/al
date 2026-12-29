@@ -24,12 +24,14 @@
       --text-dark: #0f172a;
       --text-muted: #5b677d;
       --border-light: #e4e8f1;
-      --success: #0d8a65;
-      --success-bg: #e7f6f1;
+      --green-600: #15803d;
+      --green-700: #166534;
+      --green-bg: #e8f7ee;
+      --red-600: #dc2626;
+      --red-700: #b91c1c;
+      --red-bg: #fdecec;
       --warning: #b86e00;
       --warning-bg: #fff5e3;
-      --danger: #c03232;
-      --danger-bg: #fdecec;
       --shadow-sm: 0 4px 14px rgba(13, 27, 62, 0.05);
       --radius-lg: 18px;
       --radius-md: 12px;
@@ -107,6 +109,11 @@
       outline: none;
       transition: 0.2s ease;
     }
+    .field input[readonly] {
+      background: #eef2f7;
+      color: var(--navy-900);
+      font-weight: 800;
+    }
     .field input:focus, .field select:focus {
       border-color: var(--gold-600);
       background: #fff;
@@ -116,28 +123,34 @@
     .btn {
       border: none;
       border-radius: var(--radius-md);
-      padding: 10px 16px;
+      padding: 11px 18px;
       font-family: inherit;
-      font-weight: 700;
-      font-size: 13px;
+      font-weight: 800;
+      font-size: 14px;
       cursor: pointer;
       transition: 0.2s ease;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 8px;
     }
     .btn-gold {
       background: linear-gradient(135deg, var(--gold-500), var(--gold-600));
       color: var(--navy-950);
       box-shadow: 0 6px 16px rgba(184, 134, 11, 0.24);
     }
-    .btn-gold:hover { filter: brightness(1.05); }
-    .btn-royal {
-      background: linear-gradient(135deg, var(--navy-900), var(--navy-700));
+    .btn-green {
+      background: linear-gradient(135deg, #16a34a, var(--green-700));
       color: #fff;
+      box-shadow: 0 8px 20px rgba(21, 128, 61, 0.28);
     }
-    .btn-royal:hover { filter: brightness(1.08); }
+    .btn-green:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .btn-red {
+      background: linear-gradient(135deg, var(--red-600), var(--red-700));
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(220, 38, 38, 0.28);
+    }
+    .btn-red:hover { filter: brightness(1.06); transform: translateY(-1px); }
     .btn-outline {
       background: #fff;
       color: var(--navy-900);
@@ -145,31 +158,29 @@
     }
     .btn-outline:hover { background: var(--gold-soft); }
     .btn-danger-soft {
-      background: var(--danger-bg);
-      color: var(--danger);
-      border: 1px solid rgba(192, 50, 50, 0.22);
+      background: var(--red-bg);
+      color: var(--red-700);
+      border: 1px solid rgba(220, 38, 38, 0.24);
     }
-    .btn-danger-soft:hover { background: #fad7d7; }
 
     .error-msg {
       margin-top: 12px;
-      color: var(--danger);
-      background: var(--danger-bg);
-      border: 1px solid rgba(192, 50, 50, 0.25);
+      color: var(--red-700);
+      background: var(--red-bg);
+      border: 1px solid rgba(220, 38, 38, 0.25);
       padding: 10px 12px;
       border-radius: 10px;
       font-size: 13px;
       display: none;
     }
 
-    /* ==================== هيكل التطبيق النهاري ==================== */
+    /* ==================== هيكل التطبيق ==================== */
     #appScreen { display: none; min-height: 100vh; }
     .layout {
       display: grid;
       grid-template-columns: 260px 1fr;
       min-height: 100vh;
     }
-
     .sidebar {
       background: linear-gradient(180deg, var(--navy-950) 0%, var(--navy-900) 100%);
       color: #fff;
@@ -266,15 +277,12 @@
     }
     .role-badge {
       font-size: 11px;
-      font-weight: 700;
-      padding: 4px 10px;
+      font-weight: 800;
+      padding: 5px 11px;
       border-radius: 999px;
-      background: var(--navy-900);
-      color: var(--gold-400);
-    }
-    .role-badge.viewer {
-      background: #e2e8f0;
-      color: #334155;
+      background: var(--green-bg);
+      color: var(--green-700);
+      border: 1px solid rgba(21, 128, 61, 0.25);
     }
 
     .view-section { display: none; animation: fadeIn 0.22s ease; }
@@ -286,7 +294,7 @@
 
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
       gap: 14px;
       margin-bottom: 22px;
     }
@@ -309,11 +317,11 @@
       background: var(--navy-900);
     }
     .kpi.gold-accent::before { background: linear-gradient(180deg, var(--gold-400), var(--gold-600)); }
-    .kpi.danger-accent::before { background: var(--danger); }
+    .kpi.danger-accent::before { background: var(--red-600); }
     .kpi .label { font-size: 12px; color: var(--text-muted); font-weight: 700; margin-bottom: 6px; }
     .kpi .value { font-size: 21px; font-weight: 800; color: var(--navy-900); }
     .kpi.gold-accent .value { color: var(--gold-700); }
-    .kpi.danger-accent .value { color: var(--danger); }
+    .kpi.danger-accent .value { color: var(--red-700); }
 
     .panel {
       background: var(--surface);
@@ -350,11 +358,54 @@
       display: inline-block;
     }
 
+    /* أزرار اختيار نوع الفاتورة */
+    .invoice-launchers {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .launcher-btn {
+      padding: 20px 22px;
+      border-radius: 16px;
+      font-size: 16px;
+      font-weight: 800;
+    }
+    .form-box {
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1.5px dashed var(--gold-border);
+      display: none;
+    }
+    .form-box.open { display: block; animation: fadeIn 0.2s ease; }
     .form-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
       gap: 12px;
     }
+
+    /* منتقي التاريخ المتدرج (سنة -> شهر -> يوم) */
+    .cascade-date {
+      background: var(--surface-alt);
+      border: 1.5px solid var(--gold-border);
+      border-radius: 14px;
+      padding: 12px;
+      grid-column: span 2;
+    }
+    .cascade-date-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--navy-900);
+    }
+    .cascade-selects {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
     .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
     .search-box, .filter-select {
       padding: 9px 14px;
@@ -367,7 +418,6 @@
       outline: none;
     }
     .search-box { min-width: 230px; }
-    .search-box:focus, .filter-select:focus { border-color: var(--gold-600); background: #fff; }
 
     .table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--border-light); }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
@@ -383,8 +433,7 @@
       font-weight: 700;
     }
     tbody tr:hover { background: #f8faff; }
-    tbody tr.overdue-row { background: var(--danger-bg); }
-    tbody tr.overdue-row:hover { background: #fbdcdc; }
+    tbody tr.overdue-row { background: var(--red-bg); }
 
     .tag {
       padding: 4px 10px;
@@ -393,47 +442,11 @@
       font-weight: 700;
       display: inline-block;
     }
-    .tag-paid { background: var(--success-bg); color: var(--success); }
+    .tag-paid { background: var(--green-bg); color: var(--green-700); }
     .tag-partial { background: var(--warning-bg); color: var(--warning); }
-    .tag-credit { background: var(--danger-bg); color: var(--danger); }
-    .tag-cash { background: #e8eefc; color: var(--navy-900); }
-    .tag-sale { background: rgba(212, 175, 55, 0.18); color: var(--gold-700); }
-
-    .report-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
-    }
-    .report-card {
-      background: var(--surface-alt);
-      border: 1px solid var(--gold-border);
-      border-radius: 16px;
-      padding: 18px;
-    }
-    .report-card h4 { color: var(--navy-900); font-size: 15px; font-weight: 800; margin-bottom: 12px; }
-    .stat-row {
-      display: flex;
-      justify-content: space-between;
-      padding: 8px 0;
-      border-bottom: 1px dashed var(--border-light);
-      font-size: 13px;
-    }
-    .stat-row:last-child { border-bottom: none; }
-    .stat-row strong { color: var(--navy-900); }
-    .progress-bar {
-      width: 100%;
-      height: 10px;
-      background: #e2e8f0;
-      border-radius: 999px;
-      overflow: hidden;
-      margin-top: 8px;
-    }
-    .progress-fill {
-      height: 100%;
-      background: linear-gradient(90deg, var(--navy-900), var(--gold-500));
-      width: 0%;
-      transition: width 0.35s ease;
-    }
+    .tag-credit { background: var(--red-bg); color: var(--red-700); }
+    .tag-purchase { background: #e8f7ee; color: var(--green-700); }
+    .tag-sale { background: #fdecec; color: var(--red-700); }
 
     .modal-backdrop {
       position: fixed;
@@ -477,21 +490,15 @@
     .modal-summary div:last-child { margin-bottom: 0; }
     .modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 14px; }
 
-    .readonly-only-hide.is-viewer { display: none !important; }
-
     @media (max-width: 900px) {
       .layout { grid-template-columns: 1fr; }
-      .sidebar {
-        position: static;
-        height: auto;
-        border-left: none;
-        border-bottom: 3px solid var(--gold-500);
-        padding: 14px;
-      }
+      .sidebar { position: static; height: auto; border-left: none; border-bottom: 3px solid var(--gold-500); padding: 14px; }
       .nav-list { flex-direction: row; flex-wrap: wrap; }
       .nav-btn { width: auto; flex: 1 1 45%; justify-content: center; padding: 10px; }
       .sidebar-footer { display: none; }
       .main { padding: 14px; }
+      .invoice-launchers { grid-template-columns: 1fr; }
+      .cascade-date { grid-column: span 1; }
     }
   </style>
 </head>
@@ -522,7 +529,7 @@
     </div>
   </section>
 
-  <!-- واجهة التطبيق الرئيسية -->
+  <!-- التطبيق -->
   <div id="appScreen">
     <div class="layout">
       <aside class="sidebar">
@@ -538,11 +545,11 @@
           <button class="nav-btn active" data-view="homeView">الصفحة الرئيسية</button>
           <button class="nav-btn" data-view="suppliersView">الموردون</button>
           <button class="nav-btn" data-view="customersView">الزبائن</button>
-          <button class="nav-btn" data-view="reportsView">التقارير</button>
+          <button class="nav-btn" data-view="logsView">سجل العمليات</button>
         </nav>
 
         <div class="sidebar-footer">
-          مزامنة لحظية أونلاين<br>مع قاعدة بيانات المشروع
+          توثيق كامل لكل عملية<br>مزامنة لحظية Firebase
         </div>
       </aside>
 
@@ -550,11 +557,11 @@
         <header class="topbar">
           <div class="topbar-title">
             <h1 id="pageTitle">الصفحة الرئيسية</h1>
-            <p id="pageSubtitle">إضافة فواتير الشراء والبيع ومتابعة الأرصدة لحظياً</p>
+            <p id="pageSubtitle">اختر نوع الفاتورة لإضافتها أو راجع الأرصدة</p>
           </div>
           <div class="topbar-right">
             <span class="welcome-pill" id="welcomeText">مرحبا</span>
-            <span class="role-badge" id="roleBadge">عرض</span>
+            <span class="role-badge">صلاحية كاملة للجميع</span>
             <button class="btn btn-danger-soft" id="logoutBtn">تسجيل خروج</button>
           </div>
         </header>
@@ -564,74 +571,96 @@
           <div class="kpi-grid">
             <div class="kpi"><div class="label">إجمالي المبيعات</div><div class="value" id="kpiSales">0</div></div>
             <div class="kpi"><div class="label">إجمالي المشتريات</div><div class="value" id="kpiPurchases">0</div></div>
-            <div class="kpi gold-accent"><div class="label">فرق المبيعات عن المشتريات</div><div class="value" id="kpiProfit">0</div></div>
-            <div class="kpi danger-accent"><div class="label">متبقي الموردين (آجل)</div><div class="value" id="kpiSupplierDebt">0</div></div>
-            <div class="kpi"><div class="label">ديون الزبائن (متبقي)</div><div class="value" id="kpiReceivable">0</div></div>
+            <div class="kpi gold-accent"><div class="label">فرق المبيعات عن المشتريات</div><div class="value" id="kpiDiff">0</div></div>
+            <div class="kpi danger-accent"><div class="label">متبقي الموردين</div><div class="value" id="kpiSupplierDebt">0</div></div>
+            <div class="kpi"><div class="label">متبقي الزبائن</div><div class="value" id="kpiReceivable">0</div></div>
             <div class="kpi danger-accent"><div class="label">فواتير متأخرة</div><div class="value" id="kpiOverdue">0</div></div>
           </div>
 
-          <div class="panel readonly-only-hide" id="invoiceFormPanel">
-            <div class="panel-header" style="margin-bottom:14px;">
-              <h3 id="formTitle">إضافة فاتورة جديدة</h3>
-              <div class="toolbar">
-                <button type="button" class="btn btn-royal" id="tabPurchaseBtn">فاتورة شراء (الموردين)</button>
-                <button type="button" class="btn btn-outline" id="tabSaleBtn">فاتورة بيع (الزبائن)</button>
-              </div>
+          <!-- لوحة الأزرار (بدون إظهار تفاصيل الفاتورة مباشرة) -->
+          <div class="panel">
+            <div class="panel-header">
+              <h3>إضافة فاتورة</h3>
+              <button type="button" class="btn btn-outline" id="closeFormBtn" style="display:none;">إخفاء النموذج</button>
             </div>
 
-            <!-- نموذج فاتورة شراء (تخص الموردين) -->
-            <form id="purchaseForm" class="form-grid">
-              <input type="hidden" id="editPurchaseId" />
-              <div class="field"><label>المادة</label><input id="pMaterial" required placeholder="يوريا / بذور حنطة" /></div>
-              <div class="field"><label>الكمية</label><input id="pQty" type="number" step="any" required placeholder="0" /></div>
-              <div class="field"><label>المورد</label><input id="pSupplier" required placeholder="اسم المورد" /></div>
-              <div class="field"><label>مبلغ الشراء</label><input id="pBuyAmount" type="number" step="any" required placeholder="0" /></div>
-              <div class="field">
-                <label>نوع الشراء للمورد</label>
-                <select id="pBuyType">
-                  <option value="cash">نقداً (مدفوع بالكامل)</option>
-                  <option value="credit">آجل (يُحدَّد المدفوع)</option>
-                </select>
-              </div>
-              <div class="field"><label>المدفوع للمورد</label><input id="pSupplierPaid" type="number" step="any" value="0" required /></div>
-              <div class="field"><label>تاريخ التسديد</label><input id="pDueDate" type="date" required /></div>
-              <div class="field" style="display:flex;align-items:flex-end;gap:8px;">
-                <button class="btn btn-gold" type="submit" id="savePurchaseBtn" style="flex:1;">حفظ فاتورة الشراء</button>
-                <button class="btn btn-outline" type="button" id="cancelPurchaseEdit" style="display:none;">إلغاء</button>
-              </div>
-            </form>
+            <div class="invoice-launchers">
+              <button type="button" class="btn btn-green launcher-btn" id="openPurchaseBtn">
+                + فاتورة شراء (الموردين)
+              </button>
+              <button type="button" class="btn btn-red launcher-btn" id="openSaleBtn">
+                + فاتورة بيع (الزبائن)
+              </button>
+            </div>
 
-            <!-- نموذج فاتورة بيع (تخص الزبائن) -->
-            <form id="saleForm" class="form-grid" style="display:none;">
-              <input type="hidden" id="editSaleId" />
-              <div class="field"><label>المادة</label><input id="sMaterial" required placeholder="يوريا / بذور حنطة" /></div>
-              <div class="field"><label>الكمية</label><input id="sQty" type="number" step="any" required placeholder="0" /></div>
-              <div class="field"><label>الزبون</label><input id="sCustomer" required placeholder="اسم الزبون" /></div>
-              <div class="field"><label>مبلغ البيع</label><input id="sSellAmount" type="number" step="any" required placeholder="0" /></div>
-              <div class="field"><label>المدفوع من الزبون</label><input id="sPaidAmount" type="number" step="any" value="0" required /></div>
-              <div class="field"><label>تاريخ التسديد</label><input id="sDueDate" type="date" required /></div>
-              <div class="field" style="display:flex;align-items:flex-end;gap:8px;">
-                <button class="btn btn-gold" type="submit" id="saveSaleBtn" style="flex:1;">حفظ فاتورة البيع</button>
-                <button class="btn btn-outline" type="button" id="cancelSaleEdit" style="display:none;">إلغاء</button>
-              </div>
-            </form>
+            <!-- نموذج فاتورة الشراء -->
+            <div class="form-box" id="purchaseBox">
+              <form id="purchaseForm" class="form-grid">
+                <input type="hidden" id="editPurchaseId" />
+                <div class="field"><label>المادة</label><input id="pMaterial" required placeholder="يوريا / بذور حنطة" /></div>
+                <div class="field"><label>الكمية بالأكياس</label><input id="pBags" type="number" step="1" min="0" required placeholder="0" /></div>
+                <div class="field"><label>اسم المورد</label><input id="pSupplier" required placeholder="اسم المورد" /></div>
+                <div class="field"><label>مبلغ الشراء الكلي</label><input id="pBuyTotal" type="number" step="any" min="0" required placeholder="0" /></div>
+                <div class="field"><label>الواصل للمورد</label><input id="pBuyPaid" type="number" step="any" min="0" required placeholder="0" /></div>
+                <div class="field"><label>متبقي المورد</label><input id="pBuyRemaining" type="number" readonly value="0" /></div>
+
+                <div class="cascade-date">
+                  <div class="cascade-date-head">
+                    <span>تاريخ الفاتورة / التسديد (سنة ← شهر ← يوم)</span>
+                    <span id="pDatePreview" style="color:var(--gold-700);">—</span>
+                  </div>
+                  <div class="cascade-selects">
+                    <select id="pYear" required></select>
+                    <select id="pMonth" required disabled></select>
+                    <select id="pDay" required disabled></select>
+                  </div>
+                </div>
+
+                <div class="field" style="display:flex;align-items:flex-end;gap:8px;">
+                  <button class="btn btn-green" type="submit" style="flex:1;">حفظ فاتورة الشراء</button>
+                </div>
+              </form>
+            </div>
+
+            <!-- نموذج فاتورة البيع -->
+            <div class="form-box" id="saleBox">
+              <form id="saleForm" class="form-grid">
+                <input type="hidden" id="editSaleId" />
+                <div class="field"><label>المادة</label><input id="sMaterial" required placeholder="يوريا / بذور حنطة" /></div>
+                <div class="field"><label>الكمية بالأكياس</label><input id="sBags" type="number" step="1" min="0" required placeholder="0" /></div>
+                <div class="field"><label>اسم الزبون</label><input id="sCustomer" required placeholder="اسم الزبون" /></div>
+                <div class="field"><label>مبلغ البيع</label><input id="sSellTotal" type="number" step="any" min="0" required placeholder="0" /></div>
+                <div class="field"><label>الواصل من الزبون</label><input id="sSellPaid" type="number" step="any" min="0" required placeholder="0" /></div>
+                <div class="field"><label>المتبقي بذمة الزبون</label><input id="sSellRemaining" type="number" readonly value="0" /></div>
+
+                <div class="cascade-date">
+                  <div class="cascade-date-head">
+                    <span>تاريخ التسديد (سنة ← شهر ← يوم)</span>
+                    <span id="sDatePreview" style="color:var(--gold-700);">—</span>
+                  </div>
+                  <div class="cascade-selects">
+                    <select id="sYear" required></select>
+                    <select id="sMonth" required disabled></select>
+                    <select id="sDay" required disabled></select>
+                  </div>
+                </div>
+
+                <div class="field" style="display:flex;align-items:flex-end;gap:8px;">
+                  <button class="btn btn-red" type="submit" style="flex:1;">حفظ فاتورة البيع</button>
+                </div>
+              </form>
+            </div>
           </div>
 
           <div class="panel">
             <div class="panel-header">
               <h3>سجل الفواتير</h3>
               <div class="toolbar">
-                <input id="searchInput" class="search-box" placeholder="بحث بالمادة أو الزبون أو المورد..." />
+                <input id="searchInput" class="search-box" placeholder="بحث بالمادة أو المورد أو الزبون..." />
                 <select id="typeFilter" class="filter-select">
-                  <option value="all">كل الأنواع</option>
+                  <option value="all">كل الفواتير</option>
                   <option value="purchase">شراء (موردون)</option>
                   <option value="sale">بيع (زبائن)</option>
-                </select>
-                <select id="statusFilter" class="filter-select">
-                  <option value="all">كل الحالات</option>
-                  <option value="paid">مدفوعة</option>
-                  <option value="partial">جزئية</option>
-                  <option value="credit">آجلة</option>
                 </select>
               </div>
             </div>
@@ -641,17 +670,14 @@
                   <tr>
                     <th>النوع</th>
                     <th>المادة</th>
-                    <th>الكمية</th>
-                    <th>المورد</th>
-                    <th>الشراء</th>
-                    <th>متبقي المورد</th>
-                    <th>الزبون</th>
-                    <th>البيع</th>
-                    <th>مدفوع الزبون</th>
-                    <th>متبقي الزبون</th>
-                    <th>الاستحقاق</th>
+                    <th>الأكياس</th>
+                    <th>الطرف</th>
+                    <th>الكلي</th>
+                    <th>الواصل</th>
+                    <th>المتبقي</th>
+                    <th>تاريخ التسديد</th>
                     <th>الحالة</th>
-                    <th class="readonly-only-hide">إجراءات</th>
+                    <th>إجراءات</th>
                   </tr>
                 </thead>
                 <tbody id="invoicesBody"></tbody>
@@ -664,7 +690,7 @@
         <section id="suppliersView" class="view-section">
           <div class="panel">
             <div class="panel-header">
-              <h3>حسابات الموردين والتسديد (نقداً أو آجلاً)</h3>
+              <h3>حسابات الموردين</h3>
               <input id="supplierSearch" class="search-box" placeholder="بحث باسم المورد..." />
             </div>
             <div class="table-wrap">
@@ -673,11 +699,11 @@
                   <tr>
                     <th>المورد</th>
                     <th>عدد الفواتير</th>
-                    <th>إجمالي المشتريات</th>
-                    <th>المدفوع للمورد</th>
-                    <th>المتبقي للمورد</th>
-                    <th>الحالة</th>
-                    <th class="readonly-only-hide">تسديد</th>
+                    <th>إجمالي الأكياس</th>
+                    <th>إجمالي الشراء</th>
+                    <th>الواصل له</th>
+                    <th>المتبقي له</th>
+                    <th>تسديد</th>
                   </tr>
                 </thead>
                 <tbody id="suppliersBody"></tbody>
@@ -690,7 +716,7 @@
         <section id="customersView" class="view-section">
           <div class="panel">
             <div class="panel-header">
-              <h3>حسابات الزبائن والتسديد (جزئي أو كلي)</h3>
+              <h3>حسابات الزبائن</h3>
               <input id="customerSearch" class="search-box" placeholder="بحث باسم الزبون..." />
             </div>
             <div class="table-wrap">
@@ -699,11 +725,11 @@
                   <tr>
                     <th>الزبون</th>
                     <th>عدد الفواتير</th>
-                    <th>إجمالي المبيعات</th>
-                    <th>المدفوع</th>
-                    <th>المتبقي (الذمة)</th>
-                    <th>الحالة</th>
-                    <th class="readonly-only-hide">تسديد</th>
+                    <th>إجمالي الأكياس</th>
+                    <th>إجمالي البيع</th>
+                    <th>الواصل منه</th>
+                    <th>المتبقي بذمته</th>
+                    <th>تسديد</th>
                   </tr>
                 </thead>
                 <tbody id="customersBody"></tbody>
@@ -712,37 +738,27 @@
           </div>
         </section>
 
-        <!-- ===== 4. التقارير ===== -->
-        <section id="reportsView" class="view-section">
+        <!-- ===== 4. سجل العمليات الكامل (غير قابل للحذف من الواجهة) ===== -->
+        <section id="logsView" class="view-section">
           <div class="panel">
             <div class="panel-header">
-              <h3>التقرير المالي الشامل</h3>
+              <h3>سجل كل العمليات (إنشاء / تعديل / تسديد / حذف)</h3>
+              <input id="logSearch" class="search-box" placeholder="بحث بالعملية أو المستخدم أو التفاصيل..." />
             </div>
-            <div class="report-grid">
-              <div class="report-card">
-                <h4>الملخص المالي العام</h4>
-                <div class="stat-row"><span>عدد الفواتير الكلي</span><strong id="repCount">0</strong></div>
-                <div class="stat-row"><span>إجمالي المبيعات</span><strong id="repSales">0</strong></div>
-                <div class="stat-row"><span>إجمالي المشتريات</span><strong id="repPurchases">0</strong></div>
-                <div class="stat-row"><span>فرق المبيعات عن المشتريات</span><strong id="repProfit" style="color:var(--gold-700);">0</strong></div>
-              </div>
-
-              <div class="report-card">
-                <h4>تحصيل الزبائن والالتزامات</h4>
-                <div class="stat-row"><span>إجمالي المحصّل من الزبائن</span><strong id="repPaid">0</strong></div>
-                <div class="stat-row"><span>إجمالي المتبقي بذمة الزبائن</span><strong id="repRemaining" style="color:var(--danger);">0</strong></div>
-                <div class="stat-row"><span>إجمالي المتبقي للموردين</span><strong id="repSupplierRemaining" style="color:var(--danger);">0</strong></div>
-                <div class="stat-row"><span>نسبة التحصيل</span><strong id="repCollectionRate">0%</strong></div>
-                <div class="progress-bar"><div class="progress-fill" id="collectionBar"></div></div>
-              </div>
-
-              <div class="report-card">
-                <h4>توزيع حالات الفواتير</h4>
-                <div class="stat-row"><span>فواتير مدفوعة بالكامل</span><strong id="repPaidCount">0</strong></div>
-                <div class="stat-row"><span>فواتير مدفوعة جزئياً</span><strong id="repPartialCount">0</strong></div>
-                <div class="stat-row"><span>فواتير آجلة</span><strong id="repCreditCount">0</strong></div>
-                <div class="stat-row"><span>فواتير متأخرة عن السداد</span><strong id="repOverdueCount" style="color:var(--danger);">0</strong></div>
-              </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>العملية</th>
+                    <th>النوع</th>
+                    <th>الطرف / المادة</th>
+                    <th>المبلغ</th>
+                    <th>المنفّذ</th>
+                    <th>الوقت</th>
+                  </tr>
+                </thead>
+                <tbody id="logsBody"></tbody>
+              </table>
             </div>
           </div>
         </section>
@@ -760,17 +776,17 @@
       <form class="modal-body" id="settlementForm">
         <div class="modal-summary">
           <div><span>الطرف:</span><strong id="modalPartyName">-</strong></div>
-          <div><span>إجمالي المتبقي الحالي:</span><strong id="modalRemaining" style="color:var(--danger);">0</strong></div>
+          <div><span>المتبقي الحالي:</span><strong id="modalRemaining" style="color:var(--red-700);">0</strong></div>
         </div>
         <div class="field">
           <label for="settlementMode">نوع التسديد</label>
           <select id="settlementMode">
             <option value="partial">تسديد جزئي</option>
-            <option value="full">تسديد كلي (تصفير المتبقي)</option>
+            <option value="full">تسديد كلي</option>
           </select>
         </div>
         <div class="field">
-          <label for="settlementAmount">المبلغ المراد تسديده</label>
+          <label for="settlementAmount">المبلغ</label>
           <input id="settlementAmount" type="number" step="any" min="0" required />
         </div>
         <div class="modal-actions">
@@ -800,8 +816,6 @@
       appId: "1:33252921272:web:687670b51850ed3889c94d"
     };
 
-    const ADMIN_EMAIL = "trt1980@gmail.com";
-
     const WELCOME_MAP = {
       "trt1980@gmail.com": "مرحبا ترتيب الغزالي",
       "aliallaban@gmail.com": "مرحبا علي اللبان",
@@ -817,29 +831,85 @@
     const appScreen = document.getElementById("appScreen");
     const authError = document.getElementById("authError");
     const welcomeText = document.getElementById("welcomeText");
-    const roleBadge = document.getElementById("roleBadge");
 
-    let unsubscribeInvoices = null;
+    let unsubInvoices = null;
+    let unsubLogs = null;
     let allInvoices = [];
+    let allLogs = [];
     let currentUserEmail = "";
-    let isAdmin = false;
     let activeSettlement = null;
 
     const fmt = (n) => Number(n || 0).toLocaleString("ar-IQ");
 
-    function applyRoleUI() {
-      document.querySelectorAll(".readonly-only-hide").forEach(el => {
-        el.classList.toggle("is-viewer", !isAdmin);
+    // منتقي التاريخ المتدرج: سنة -> شهر -> يوم
+    function setupCascadeDate(yearId, monthId, dayId, previewId) {
+      const yEl = document.getElementById(yearId);
+      const mEl = document.getElementById(monthId);
+      const dEl = document.getElementById(dayId);
+      const pEl = document.getElementById(previewId);
+
+      const nowYear = new Date().getFullYear();
+      yEl.innerHTML = `<option value="">اختر السنة</option>`;
+      for (let y = nowYear + 2; y >= 2023; y--) {
+        yEl.innerHTML += `<option value="${y}">${y}</option>`;
+      }
+
+      const populateMonths = () => {
+        mEl.innerHTML = `<option value="">اختر الشهر</option>`;
+        dEl.innerHTML = `<option value="">اختر اليوم</option>`;
+        dEl.disabled = true;
+        if (!yEl.value) { mEl.disabled = true; pEl.textContent = "—"; return; }
+        mEl.disabled = false;
+        for (let m = 1; m <= 12; m++) {
+          const mm = String(m).padStart(2, "0");
+          mEl.innerHTML += `<option value="${mm}">${mm}</option>`;
+        }
+        pEl.textContent = yEl.value;
+      };
+
+      const populateDays = () => {
+        dEl.innerHTML = `<option value="">اختر اليوم</option>`;
+        if (!yEl.value || !mEl.value) { dEl.disabled = true; return; }
+        dEl.disabled = false;
+        const daysInMonth = new Date(Number(yEl.value), Number(mEl.value), 0).getDate();
+        for (let d = 1; d <= daysInMonth; d++) {
+          const dd = String(d).padStart(2, "0");
+          dEl.innerHTML += `<option value="${dd}">${dd}</option>`;
+        }
+        pEl.textContent = `${yEl.value}-${mEl.value}`;
+      };
+
+      yEl.addEventListener("change", populateMonths);
+      mEl.addEventListener("change", populateDays);
+      dEl.addEventListener("change", () => {
+        pEl.textContent = dEl.value ? `${yEl.value}-${mEl.value}-${dEl.value}` : `${yEl.value}-${mEl.value}`;
       });
-      roleBadge.textContent = isAdmin ? "صلاحية كاملة" : "للقراءة فقط";
-      roleBadge.classList.toggle("viewer", !isAdmin);
+
+      return {
+        getValue: () => (yEl.value && mEl.value && dEl.value) ? `${yEl.value}-${mEl.value}-${dEl.value}` : "",
+        setValue: (iso) => {
+          if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) {
+            yEl.value = ""; populateMonths(); return;
+          }
+          const [y, m, d] = iso.split("-");
+          yEl.value = y; populateMonths();
+          mEl.value = m; populateDays();
+          dEl.value = d;
+          pEl.textContent = iso;
+        },
+        reset: () => { yEl.value = ""; populateMonths(); }
+      };
     }
 
+    const pDatePicker = setupCascadeDate("pYear", "pMonth", "pDay", "pDatePreview");
+    const sDatePicker = setupCascadeDate("sYear", "sMonth", "sDay", "sDatePreview");
+
+    // التبديل بين الأقسام
     const viewMeta = {
-      homeView: { title: "الصفحة الرئيسية", sub: "إضافة فواتير الشراء والبيع ومتابعة الأرصدة لحظياً" },
-      suppliersView: { title: "الموردون", sub: "إدارة حسابات الموردين وتسديدهم نقداً أو آجلاً" },
-      customersView: { title: "الزبائن", sub: "متابعة ذمم الزبائن والتسديد الجزئي أو الكلي" },
-      reportsView: { title: "التقارير", sub: "تحليل المبيعات والمشتريات وحالات الفواتير" }
+      homeView: { title: "الصفحة الرئيسية", sub: "اختر نوع الفاتورة لإضافتها أو راجع الأرصدة" },
+      suppliersView: { title: "الموردون", sub: "إدارة حسابات الموردين والتسديد" },
+      customersView: { title: "الزبائن", sub: "إدارة حسابات الزبائن والتسديد الجزئي أو الكلي" },
+      logsView: { title: "سجل العمليات", sub: "أرشيف كامل لكل عملية إنشاء أو تعديل أو تسديد أو حذف" }
     };
 
     document.querySelectorAll(".nav-btn").forEach(btn => {
@@ -847,13 +917,52 @@
         const target = btn.dataset.view;
         document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
-        document.querySelectorAll(".view-section").forEach(sec => sec.classList.remove("active"));
+        document.querySelectorAll(".view-section").forEach(s => s.classList.remove("active"));
         document.getElementById(target).classList.add("active");
         document.getElementById("pageTitle").textContent = viewMeta[target].title;
         document.getElementById("pageSubtitle").textContent = viewMeta[target].sub;
       });
     });
 
+    // إظهار النماذج عند الضغط على الزر الأخضر أو الأحمر فقط
+    const purchaseBox = document.getElementById("purchaseBox");
+    const saleBox = document.getElementById("saleBox");
+    const closeFormBtn = document.getElementById("closeFormBtn");
+
+    function openInvoiceBox(type) {
+      purchaseBox.classList.toggle("open", type === "purchase");
+      saleBox.classList.toggle("open", type === "sale");
+      closeFormBtn.style.display = "inline-flex";
+    }
+
+    document.getElementById("openPurchaseBtn").addEventListener("click", () => openInvoiceBox("purchase"));
+    document.getElementById("openSaleBtn").addEventListener("click", () => openInvoiceBox("sale"));
+    closeFormBtn.addEventListener("click", () => {
+      purchaseBox.classList.remove("open");
+      saleBox.classList.remove("open");
+      closeFormBtn.style.display = "none";
+    });
+
+    // الحساب التلقائي للمتبقي
+    const pBuyTotal = document.getElementById("pBuyTotal");
+    const pBuyPaid = document.getElementById("pBuyPaid");
+    const pBuyRemaining = document.getElementById("pBuyRemaining");
+    function calcPurchaseRem() {
+      pBuyRemaining.value = Math.max(0, (Number(pBuyTotal.value) || 0) - (Number(pBuyPaid.value) || 0));
+    }
+    pBuyTotal.addEventListener("input", calcPurchaseRem);
+    pBuyPaid.addEventListener("input", calcPurchaseRem);
+
+    const sSellTotal = document.getElementById("sSellTotal");
+    const sSellPaid = document.getElementById("sSellPaid");
+    const sSellRemaining = document.getElementById("sSellRemaining");
+    function calcSaleRem() {
+      sSellRemaining.value = Math.max(0, (Number(sSellTotal.value) || 0) - (Number(sSellPaid.value) || 0));
+    }
+    sSellTotal.addEventListener("input", calcSaleRem);
+    sSellPaid.addEventListener("input", calcSaleRem);
+
+    // تسجيل الدخول
     function toAuthEmail(input) {
       const clean = input.trim().toLowerCase();
       return clean.includes("@") ? clean : `${clean}@gmail.com`;
@@ -862,11 +971,9 @@
     document.getElementById("loginForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       authError.style.display = "none";
-      const email = toAuthEmail(document.getElementById("username").value);
-      const password = document.getElementById("password").value;
       try {
-        await signInWithEmailAndPassword(auth, email, password);
-      } catch (err) {
+        await signInWithEmailAndPassword(auth, toAuthEmail(document.getElementById("username").value), document.getElementById("password").value);
+      } catch {
         authError.textContent = "بيانات الدخول غير صحيحة أو الحساب غير مفعّل.";
         authError.style.display = "block";
       }
@@ -877,29 +984,44 @@
     onAuthStateChanged(auth, (user) => {
       if (user) {
         currentUserEmail = (user.email || "").toLowerCase();
-        isAdmin = currentUserEmail === ADMIN_EMAIL;
         welcomeText.textContent = WELCOME_MAP[currentUserEmail] || "مرحبا";
-        applyRoleUI();
         authScreen.style.display = "none";
         appScreen.style.display = "block";
-        startRealtimeInvoices();
+        startRealtimeListeners();
       } else {
         currentUserEmail = "";
-        isAdmin = false;
-        if (unsubscribeInvoices) unsubscribeInvoices();
-        allInvoices = [];
+        if (unsubInvoices) unsubInvoices();
+        if (unsubLogs) unsubLogs();
+        allInvoices = []; allLogs = [];
         renderAll();
         appScreen.style.display = "none";
         authScreen.style.display = "flex";
       }
     });
 
-    function startRealtimeInvoices() {
-      if (unsubscribeInvoices) unsubscribeInvoices();
-      const q = query(collection(db, "invoices"), orderBy("createdAt", "desc"));
-      unsubscribeInvoices = onSnapshot(q, (snap) => {
+    function startRealtimeListeners() {
+      if (unsubInvoices) unsubInvoices();
+      if (unsubLogs) unsubLogs();
+
+      unsubInvoices = onSnapshot(query(collection(db, "invoices"), orderBy("createdAt", "desc")), (snap) => {
         allInvoices = snap.docs.map(d => ({ id: d.id, ...d.data() }));
         renderAll();
+      });
+
+      unsubLogs = onSnapshot(query(collection(db, "audit_logs"), orderBy("createdAt", "desc")), (snap) => {
+        allLogs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        renderLogs();
+      });
+    }
+
+    async function writeAuditLog(action, entryType, partyOrMaterial, amount) {
+      await addDoc(collection(db, "audit_logs"), {
+        action,
+        entryType,
+        summary: partyOrMaterial,
+        amount: Number(amount || 0),
+        actor: currentUserEmail || "unknown",
+        createdAt: serverTimestamp()
       });
     }
 
@@ -909,238 +1031,142 @@
       return "credit";
     }
 
-    // التبديل بين تبويبي الشراء والبيع
-    const tabPurchaseBtn = document.getElementById("tabPurchaseBtn");
-    const tabSaleBtn = document.getElementById("tabSaleBtn");
-    const purchaseForm = document.getElementById("purchaseForm");
-    const saleForm = document.getElementById("saleForm");
-
-    function switchInvoiceTab(type) {
-      if (type === "purchase") {
-        purchaseForm.style.display = "grid";
-        saleForm.style.display = "none";
-        tabPurchaseBtn.className = "btn btn-royal";
-        tabSaleBtn.className = "btn btn-outline";
-      } else {
-        purchaseForm.style.display = "none";
-        saleForm.style.display = "grid";
-        tabSaleBtn.className = "btn btn-royal";
-        tabPurchaseBtn.className = "btn btn-outline";
-      }
-    }
-    tabPurchaseBtn.addEventListener("click", () => switchInvoiceTab("purchase"));
-    tabSaleBtn.addEventListener("click", () => switchInvoiceTab("sale"));
-
-    const pBuyType = document.getElementById("pBuyType");
-    const pBuyAmount = document.getElementById("pBuyAmount");
-    const pSupplierPaid = document.getElementById("pSupplierPaid");
-
-    function syncPurchasePaid() {
-      if (pBuyType.value === "cash") {
-        pSupplierPaid.value = Number(pBuyAmount.value || 0);
-        pSupplierPaid.readOnly = true;
-      } else {
-        pSupplierPaid.readOnly = false;
-      }
-    }
-    pBuyType.addEventListener("change", syncPurchasePaid);
-    pBuyAmount.addEventListener("input", () => {
-      if (pBuyType.value === "cash") pSupplierPaid.value = Number(pBuyAmount.value || 0);
-    });
-    syncPurchasePaid();
-
-    // حفظ فاتورة شراء (مورد)
-    purchaseForm.addEventListener("submit", async (e) => {
+    // حفظ فاتورة شراء
+    document.getElementById("purchaseForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      if (!isAdmin) return alert("هذا الحساب مخصص للرؤية فقط.");
+      const dueDate = pDatePicker.getValue();
+      if (!dueDate) return alert("يرجى اختيار السنة والشهر واليوم لتاريخ الفاتورة.");
 
-      const buyAmount = Number(pBuyAmount.value) || 0;
-      const buyType = pBuyType.value;
-      const supplierPaid = buyType === "cash"
-        ? buyAmount
-        : Math.min(buyAmount, Math.max(0, Number(pSupplierPaid.value) || 0));
-      const supplierRemaining = Math.max(0, buyAmount - supplierPaid);
+      const total = Number(pBuyTotal.value) || 0;
+      const paid = Math.min(total, Math.max(0, Number(pBuyPaid.value) || 0));
+      const rem = Math.max(0, total - paid);
       const editId = document.getElementById("editPurchaseId").value;
 
       const payload = {
         entryType: "purchase",
         material: document.getElementById("pMaterial").value.trim(),
-        qty: Number(document.getElementById("pQty").value) || 0,
-        supplier: document.getElementById("pSupplier").value.trim(),
-        buyAmount,
-        buyType,
-        supplierPaid,
-        supplierRemaining,
-        customer: "",
-        sellAmount: 0,
-        paidAmount: 0,
-        remaining: 0,
-        dueDate: document.getElementById("pDueDate").value,
-        status: computeStatus(buyAmount, supplierPaid),
+        bags: Number(document.getElementById("pBags").value) || 0,
+        party: document.getElementById("pSupplier").value.trim(),
+        total,
+        paid,
+        remaining: rem,
+        dueDate,
+        status: computeStatus(total, paid),
         updatedBy: currentUserEmail,
         updatedAt: serverTimestamp()
       };
 
       if (editId) {
         await updateDoc(doc(db, "invoices", editId), payload);
+        await writeAuditLog("تعديل فاتورة شراء", "purchase", `${payload.party} — ${payload.material}`, total);
       } else {
         payload.createdAt = serverTimestamp();
         await addDoc(collection(db, "invoices"), payload);
+        await writeAuditLog("إنشاء فاتورة شراء", "purchase", `${payload.party} — ${payload.material}`, total);
       }
-      resetPurchaseForm();
+
+      document.getElementById("purchaseForm").reset();
+      document.getElementById("editPurchaseId").value = "";
+      pDatePicker.reset();
+      calcPurchaseRem();
     });
 
-    function resetPurchaseForm() {
-      purchaseForm.reset();
-      document.getElementById("editPurchaseId").value = "";
-      document.getElementById("savePurchaseBtn").textContent = "حفظ فاتورة الشراء";
-      document.getElementById("cancelPurchaseEdit").style.display = "none";
-      syncPurchasePaid();
-    }
-    document.getElementById("cancelPurchaseEdit").addEventListener("click", resetPurchaseForm);
-
-    // حفظ فاتورة بيع (زبون)
-    saleForm.addEventListener("submit", async (e) => {
+    // حفظ فاتورة بيع
+    document.getElementById("saleForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      if (!isAdmin) return alert("هذا الحساب مخصص للرؤية فقط.");
+      const dueDate = sDatePicker.getValue();
+      if (!dueDate) return alert("يرجى اختيار السنة والشهر واليوم لتاريخ التسديد.");
 
-      const sellAmount = Number(document.getElementById("sSellAmount").value) || 0;
-      const paidAmount = Math.min(sellAmount, Math.max(0, Number(document.getElementById("sPaidAmount").value) || 0));
-      const remaining = Math.max(0, sellAmount - paidAmount);
+      const total = Number(sSellTotal.value) || 0;
+      const paid = Math.min(total, Math.max(0, Number(sSellPaid.value) || 0));
+      const rem = Math.max(0, total - paid);
       const editId = document.getElementById("editSaleId").value;
 
       const payload = {
         entryType: "sale",
         material: document.getElementById("sMaterial").value.trim(),
-        qty: Number(document.getElementById("sQty").value) || 0,
-        supplier: "",
-        buyAmount: 0,
-        buyType: "cash",
-        supplierPaid: 0,
-        supplierRemaining: 0,
-        customer: document.getElementById("sCustomer").value.trim(),
-        sellAmount,
-        paidAmount,
-        remaining,
-        dueDate: document.getElementById("sDueDate").value,
-        status: computeStatus(sellAmount, paidAmount),
+        bags: Number(document.getElementById("sBags").value) || 0,
+        party: document.getElementById("sCustomer").value.trim(),
+        total,
+        paid,
+        remaining: rem,
+        dueDate,
+        status: computeStatus(total, paid),
         updatedBy: currentUserEmail,
         updatedAt: serverTimestamp()
       };
 
       if (editId) {
         await updateDoc(doc(db, "invoices", editId), payload);
+        await writeAuditLog("تعديل فاتورة بيع", "sale", `${payload.party} — ${payload.material}`, total);
       } else {
         payload.createdAt = serverTimestamp();
         await addDoc(collection(db, "invoices"), payload);
+        await writeAuditLog("إنشاء فاتورة بيع", "sale", `${payload.party} — ${payload.material}`, total);
       }
-      resetSaleForm();
-    });
 
-    function resetSaleForm() {
-      saleForm.reset();
+      document.getElementById("saleForm").reset();
       document.getElementById("editSaleId").value = "";
-      document.getElementById("saveSaleBtn").textContent = "حفظ فاتورة البيع";
-      document.getElementById("cancelSaleEdit").style.display = "none";
-    }
-    document.getElementById("cancelSaleEdit").addEventListener("click", resetSaleForm);
-
-    function getEntryType(inv) {
-      if (inv.entryType === "purchase" || inv.entryType === "sale") return inv.entryType;
-      return Number(inv.sellAmount || 0) > 0 ? "sale" : "purchase";
-    }
-
-    function getSupplierRemaining(inv) {
-      if (getEntryType(inv) === "sale") return 0;
-      if (typeof inv.supplierRemaining === "number") return inv.supplierRemaining;
-      if (inv.buyType === "cash") return 0;
-      return Math.max(0, Number(inv.buyAmount || 0) - Number(inv.supplierPaid || 0));
-    }
-
-    function getSupplierPaid(inv) {
-      if (getEntryType(inv) === "sale") return 0;
-      if (typeof inv.supplierPaid === "number") return inv.supplierPaid;
-      if (inv.buyType === "cash") return Number(inv.buyAmount || 0);
-      return 0;
-    }
+      sDatePicker.reset();
+      calcSaleRem();
+    });
 
     function renderAll() {
       const term = document.getElementById("searchInput").value.trim().toLowerCase();
       const typeFilter = document.getElementById("typeFilter").value;
-      const statusFilter = document.getElementById("statusFilter").value;
       const today = new Date().toISOString().slice(0, 10);
 
-      let sales = 0, purchases = 0, paidTotal = 0, receivable = 0, supplierDebt = 0, overdue = 0;
-      let paidCount = 0, partialCount = 0, creditCount = 0;
+      let sales = 0, purchases = 0, supplierDebt = 0, receivable = 0, overdue = 0;
 
       for (const inv of allInvoices) {
-        const type = getEntryType(inv);
-        const sAmt = Number(inv.sellAmount || 0);
-        const bAmt = Number(inv.buyAmount || 0);
-        const pAmt = Number(inv.paidAmount || 0);
+        const total = Number(inv.total || 0);
         const rem = Number(inv.remaining || 0);
-        const sRem = getSupplierRemaining(inv);
-
-        sales += sAmt;
-        purchases += bAmt;
-        paidTotal += pAmt;
-        receivable += rem;
-        supplierDebt += sRem;
-
-        const hasDue = (type === "sale" && rem > 0) || (type === "purchase" && sRem > 0);
-        if (hasDue && inv.dueDate && inv.dueDate < today) overdue++;
-
-        if (inv.status === "paid") paidCount++;
-        else if (inv.status === "partial") partialCount++;
-        else creditCount++;
+        if (inv.entryType === "sale") {
+          sales += total;
+          receivable += rem;
+        } else {
+          purchases += total;
+          supplierDebt += rem;
+        }
+        if (rem > 0 && inv.dueDate && inv.dueDate < today) overdue++;
       }
 
       document.getElementById("kpiSales").textContent = fmt(sales);
       document.getElementById("kpiPurchases").textContent = fmt(purchases);
-      document.getElementById("kpiProfit").textContent = fmt(sales - purchases);
+      document.getElementById("kpiDiff").textContent = fmt(sales - purchases);
       document.getElementById("kpiSupplierDebt").textContent = fmt(supplierDebt);
       document.getElementById("kpiReceivable").textContent = fmt(receivable);
       document.getElementById("kpiOverdue").textContent = overdue;
 
       const filtered = allInvoices.filter(inv => {
-        const type = getEntryType(inv);
-        const matchesType = typeFilter === "all" || type === typeFilter;
-        const matchesStatus = statusFilter === "all" || inv.status === statusFilter;
-        const hay = `${inv.material || ""} ${inv.customer || ""} ${inv.supplier || ""}`.toLowerCase();
-        return matchesType && matchesStatus && (!term || hay.includes(term));
+        const matchType = typeFilter === "all" || inv.entryType === typeFilter;
+        const hay = `${inv.material || ""} ${inv.party || ""}`.toLowerCase();
+        return matchType && (!term || hay.includes(term));
       });
 
-      const tagMap = {
+      const statusMap = {
         paid: `<span class="tag tag-paid">مدفوعة</span>`,
         partial: `<span class="tag tag-partial">جزئية</span>`,
         credit: `<span class="tag tag-credit">آجلة</span>`
       };
 
       document.getElementById("invoicesBody").innerHTML = filtered.map(inv => {
-        const type = getEntryType(inv);
-        const rem = Number(inv.remaining || 0);
-        const sRem = getSupplierRemaining(inv);
-        const hasDue = (type === "sale" && rem > 0) || (type === "purchase" && sRem > 0);
-        const isOverdue = hasDue && inv.dueDate && inv.dueDate < today;
-        const typeBadge = type === "purchase"
-          ? `<span class="tag tag-cash">شراء</span>`
+        const isOverdue = Number(inv.remaining || 0) > 0 && inv.dueDate && inv.dueDate < today;
+        const typeBadge = inv.entryType === "purchase"
+          ? `<span class="tag tag-purchase">شراء</span>`
           : `<span class="tag tag-sale">بيع</span>`;
-
         return `
           <tr class="${isOverdue ? "overdue-row" : ""}">
             <td>${typeBadge}</td>
             <td><strong>${inv.material || ""}</strong></td>
-            <td>${fmt(inv.qty)}</td>
-            <td>${inv.supplier || "-"}</td>
-            <td>${fmt(inv.buyAmount)}</td>
-            <td style="font-weight:700;color:${sRem > 0 ? "var(--danger)" : "var(--success)"};">${fmt(sRem)}</td>
-            <td>${inv.customer || "-"}</td>
-            <td>${fmt(inv.sellAmount)}</td>
-            <td>${fmt(inv.paidAmount)}</td>
-            <td style="font-weight:700;color:${rem > 0 ? "var(--danger)" : "var(--success)"};">${fmt(rem)}</td>
+            <td>${fmt(inv.bags)}</td>
+            <td>${inv.party || ""}</td>
+            <td>${fmt(inv.total)}</td>
+            <td>${fmt(inv.paid)}</td>
+            <td style="font-weight:700;color:${Number(inv.remaining || 0) > 0 ? "var(--red-700)" : "var(--green-700)"};">${fmt(inv.remaining)}</td>
             <td>${inv.dueDate || ""}</td>
-            <td>${tagMap[inv.status] || tagMap.credit}</td>
-            <td class="readonly-only-hide">
+            <td>${statusMap[inv.status] || statusMap.credit}</td>
+            <td>
               <button class="btn btn-outline" style="padding:5px 9px;font-size:11px;" onclick="window.editInvoice('${inv.id}')">تعديل</button>
               <button class="btn btn-danger-soft" style="padding:5px 9px;font-size:11px;" onclick="window.deleteInvoice('${inv.id}')">حذف</button>
             </td>
@@ -1148,111 +1174,52 @@
         `;
       }).join("");
 
-      renderSuppliers();
-      renderCustomers(today);
-
-      const rate = sales > 0 ? Math.min(100, Math.round((paidTotal / sales) * 100)) : 0;
-      document.getElementById("repCount").textContent = allInvoices.length;
-      document.getElementById("repSales").textContent = fmt(sales);
-      document.getElementById("repPurchases").textContent = fmt(purchases);
-      document.getElementById("repProfit").textContent = fmt(sales - purchases);
-      document.getElementById("repPaid").textContent = fmt(paidTotal);
-      document.getElementById("repRemaining").textContent = fmt(receivable);
-      document.getElementById("repSupplierRemaining").textContent = fmt(supplierDebt);
-      document.getElementById("repCollectionRate").textContent = `${rate}%`;
-      document.getElementById("collectionBar").style.width = `${rate}%`;
-      document.getElementById("repPaidCount").textContent = paidCount;
-      document.getElementById("repPartialCount").textContent = partialCount;
-      document.getElementById("repCreditCount").textContent = creditCount;
-      document.getElementById("repOverdueCount").textContent = overdue;
-
-      applyRoleUI();
+      renderParties("purchase", "supplierSearch", "suppliersBody", "تسديد مورد", "btn-green");
+      renderParties("sale", "customerSearch", "customersBody", "تسديد زبون", "btn-red");
     }
 
-    function renderSuppliers() {
-      const q = document.getElementById("supplierSearch").value.trim().toLowerCase();
+    function renderParties(type, searchId, tbodyId, btnText, btnClass) {
+      const q = document.getElementById(searchId).value.trim().toLowerCase();
       const map = new Map();
       for (const inv of allInvoices) {
-        const name = (inv.supplier || "").trim();
+        if (inv.entryType !== type) continue;
+        const name = (inv.party || "").trim();
         if (!name) continue;
-        if (!map.has(name)) map.set(name, { name, count: 0, buy: 0, paid: 0, rem: 0 });
-        const s = map.get(name);
-        s.count++;
-        s.buy += Number(inv.buyAmount || 0);
-        s.paid += getSupplierPaid(inv);
-        s.rem += getSupplierRemaining(inv);
+        if (!map.has(name)) map.set(name, { name, count: 0, bags: 0, total: 0, paid: 0, rem: 0 });
+        const p = map.get(name);
+        p.count++;
+        p.bags += Number(inv.bags || 0);
+        p.total += Number(inv.total || 0);
+        p.paid += Number(inv.paid || 0);
+        p.rem += Number(inv.remaining || 0);
       }
-      const rows = [...map.values()].filter(s => !q || s.name.toLowerCase().includes(q));
-      document.getElementById("suppliersBody").innerHTML = rows.map(s => {
-        const badge = s.rem > 0
-          ? `<span class="tag tag-credit">مستحق له</span>`
-          : `<span class="tag tag-paid">مسدّد</span>`;
-        return `
-          <tr>
-            <td><strong>${s.name}</strong></td>
-            <td>${s.count}</td>
-            <td>${fmt(s.buy)}</td>
-            <td>${fmt(s.paid)}</td>
-            <td style="font-weight:700;color:${s.rem > 0 ? "var(--danger)" : "var(--success)"};">${fmt(s.rem)}</td>
-            <td>${badge}</td>
-            <td class="readonly-only-hide">
-              ${s.rem > 0
-                ? `<button class="btn btn-royal" style="padding:5px 10px;font-size:11px;" onclick="window.openSettlement('supplier','${encodeURIComponent(s.name)}',${s.rem})">تسديد مورد</button>`
-                : `<span style="color:var(--text-muted);font-size:12px;">مكتمل</span>`}
-            </td>
-          </tr>
-        `;
-      }).join("");
+      const rows = [...map.values()].filter(p => !q || p.name.toLowerCase().includes(q));
+      document.getElementById(tbodyId).innerHTML = rows.map(p => `
+        <tr>
+          <td><strong>${p.name}</strong></td>
+          <td>${p.count}</td>
+          <td>${fmt(p.bags)}</td>
+          <td>${fmt(p.total)}</td>
+          <td>${fmt(p.paid)}</td>
+          <td style="font-weight:700;color:${p.rem > 0 ? "var(--red-700)" : "var(--green-700)"};">${fmt(p.rem)}</td>
+          <td>
+            ${p.rem > 0
+              ? `<button class="btn ${btnClass}" style="padding:5px 10px;font-size:11px;" onclick="window.openSettlement('${type}','${encodeURIComponent(p.name)}',${p.rem})">${btnText}</button>`
+              : `<span style="color:var(--text-muted);font-size:12px;">مسدّد</span>`}
+          </td>
+        </tr>
+      `).join("");
     }
 
-    function renderCustomers(today) {
-      const q = document.getElementById("customerSearch").value.trim().toLowerCase();
-      const map = new Map();
-      for (const inv of allInvoices) {
-        const name = (inv.customer || "").trim();
-        if (!name) continue;
-        if (!map.has(name)) map.set(name, { name, count: 0, sell: 0, paid: 0, rem: 0, overdue: false });
-        const c = map.get(name);
-        c.count++;
-        c.sell += Number(inv.sellAmount || 0);
-        c.paid += Number(inv.paidAmount || 0);
-        const r = Number(inv.remaining || 0);
-        c.rem += r;
-        if (r > 0 && inv.dueDate && inv.dueDate < today) c.overdue = true;
-      }
-      const rows = [...map.values()].filter(c => !q || c.name.toLowerCase().includes(q));
-      document.getElementById("customersBody").innerHTML = rows.map(c => {
-        let badge = `<span class="tag tag-paid">مسدّد</span>`;
-        if (c.overdue) badge = `<span class="tag tag-credit">متأخر</span>`;
-        else if (c.rem > 0) badge = `<span class="tag tag-partial">بذمته رصيد</span>`;
-        return `
-          <tr class="${c.overdue ? "overdue-row" : ""}">
-            <td><strong>${c.name}</strong></td>
-            <td>${c.count}</td>
-            <td>${fmt(c.sell)}</td>
-            <td>${fmt(c.paid)}</td>
-            <td style="font-weight:700;color:${c.rem > 0 ? "var(--danger)" : "var(--success)"};">${fmt(c.rem)}</td>
-            <td>${badge}</td>
-            <td class="readonly-only-hide">
-              ${c.rem > 0
-                ? `<button class="btn btn-gold" style="padding:5px 10px;font-size:11px;" onclick="window.openSettlement('customer','${encodeURIComponent(c.name)}',${c.rem})">تسديد زبون</button>`
-                : `<span style="color:var(--text-muted);font-size:12px;">مكتمل</span>`}
-            </td>
-          </tr>
-        `;
-      }).join("");
-    }
-
-    // التسديد الجزئي أو الكلي
+    // التسديد الجزئي أو الكلي + توثيق العملية
     const modal = document.getElementById("settlementModal");
     const modeEl = document.getElementById("settlementMode");
     const amountEl = document.getElementById("settlementAmount");
 
     window.openSettlement = (type, encodedName, remaining) => {
-      if (!isAdmin) return alert("هذا الحساب مخصص للرؤية فقط.");
       const name = decodeURIComponent(encodedName);
       activeSettlement = { type, name, remaining: Number(remaining) };
-      document.getElementById("modalTitle").textContent = type === "supplier" ? "تسديد مورد" : "تسديد زبون";
+      document.getElementById("modalTitle").textContent = type === "purchase" ? "تسديد مورد" : "تسديد زبون";
       document.getElementById("modalPartyName").textContent = name;
       document.getElementById("modalRemaining").textContent = fmt(remaining);
       modeEl.value = "partial";
@@ -1273,119 +1240,116 @@
       }
     });
 
-    function closeModal() {
-      modal.classList.remove("open");
-      activeSettlement = null;
-    }
+    const closeModal = () => { modal.classList.remove("open"); activeSettlement = null; };
     document.getElementById("closeModalBtn").addEventListener("click", closeModal);
     document.getElementById("cancelModalBtn").addEventListener("click", closeModal);
 
     document.getElementById("settlementForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      if (!isAdmin || !activeSettlement) return;
-
+      if (!activeSettlement) return;
       const { type, name, remaining } = activeSettlement;
-      let payAmount = modeEl.value === "full" ? remaining : Number(amountEl.value || 0);
+      const payAmount = Math.min(remaining, modeEl.value === "full" ? remaining : (Number(amountEl.value) || 0));
       if (payAmount <= 0) return alert("أدخل مبلغاً أكبر من صفر.");
-      if (payAmount > remaining) payAmount = remaining;
 
       const matching = allInvoices
-        .filter(inv => (type === "supplier" ? inv.supplier : inv.customer) === name)
-        .filter(inv => (type === "supplier" ? getSupplierRemaining(inv) : Number(inv.remaining || 0)) > 0)
+        .filter(inv => inv.entryType === type && inv.party === name && Number(inv.remaining || 0) > 0)
         .sort((a, b) => (a.dueDate || "9999-99-99").localeCompare(b.dueDate || "9999-99-99"));
 
       const batch = writeBatch(db);
-      let leftToApply = payAmount;
+      let left = payAmount;
 
       for (const inv of matching) {
-        if (leftToApply <= 0) break;
-        const ref = doc(db, "invoices", inv.id);
+        if (left <= 0) break;
+        const rem = Number(inv.remaining || 0);
+        const apply = Math.min(rem, left);
+        const total = Number(inv.total || 0);
+        const newPaid = Number(inv.paid || 0) + apply;
+        const newRem = Math.max(0, total - newPaid);
 
-        if (type === "supplier") {
-          const sRem = getSupplierRemaining(inv);
-          const apply = Math.min(sRem, leftToApply);
-          const newPaid = getSupplierPaid(inv) + apply;
-          const buyAmt = Number(inv.buyAmount || 0);
-          const newRem = Math.max(0, buyAmt - newPaid);
-          batch.update(ref, {
-            supplierPaid: newPaid,
-            supplierRemaining: newRem,
-            buyType: newRem === 0 ? "cash" : "credit",
-            status: computeStatus(buyAmt, newPaid),
-            updatedBy: currentUserEmail,
-            updatedAt: serverTimestamp()
-          });
-          leftToApply -= apply;
-        } else {
-          const cRem = Number(inv.remaining || 0);
-          const apply = Math.min(cRem, leftToApply);
-          const sell = Number(inv.sellAmount || 0);
-          const newPaid = Number(inv.paidAmount || 0) + apply;
-          const newRem = Math.max(0, sell - newPaid);
-          batch.update(ref, {
-            paidAmount: newPaid,
-            remaining: newRem,
-            status: computeStatus(sell, newPaid),
-            updatedBy: currentUserEmail,
-            updatedAt: serverTimestamp()
-          });
-          leftToApply -= apply;
-        }
+        batch.update(doc(db, "invoices", inv.id), {
+          paid: newPaid,
+          remaining: newRem,
+          status: computeStatus(total, newPaid),
+          updatedBy: currentUserEmail,
+          updatedAt: serverTimestamp()
+        });
+        left -= apply;
       }
 
       await batch.commit();
+      await writeAuditLog(
+        modeEl.value === "full" ? "تسديد كلي" : "تسديد جزئي",
+        type,
+        name,
+        payAmount
+      );
       closeModal();
     });
 
     window.editInvoice = (id) => {
-      if (!isAdmin) return;
       const inv = allInvoices.find(x => x.id === id);
       if (!inv) return;
-      const type = getEntryType(inv);
       document.querySelector('.nav-btn[data-view="homeView"]').click();
 
-      if (type === "purchase") {
-        switchInvoiceTab("purchase");
+      if (inv.entryType === "purchase") {
+        openInvoiceBox("purchase");
         document.getElementById("editPurchaseId").value = inv.id;
         document.getElementById("pMaterial").value = inv.material || "";
-        document.getElementById("pQty").value = inv.qty || 0;
-        document.getElementById("pSupplier").value = inv.supplier || "";
-        document.getElementById("pBuyAmount").value = inv.buyAmount || 0;
-        document.getElementById("pBuyType").value = inv.buyType || "cash";
-        document.getElementById("pSupplierPaid").value = getSupplierPaid(inv);
-        document.getElementById("pDueDate").value = inv.dueDate || "";
-        document.getElementById("savePurchaseBtn").textContent = "تحديث فاتورة الشراء";
-        document.getElementById("cancelPurchaseEdit").style.display = "inline-flex";
-        syncPurchasePaid();
+        document.getElementById("pBags").value = inv.bags || 0;
+        document.getElementById("pSupplier").value = inv.party || "";
+        pBuyTotal.value = inv.total || 0;
+        pBuyPaid.value = inv.paid || 0;
+        calcPurchaseRem();
+        pDatePicker.setValue(inv.dueDate || "");
       } else {
-        switchInvoiceTab("sale");
+        openInvoiceBox("sale");
         document.getElementById("editSaleId").value = inv.id;
         document.getElementById("sMaterial").value = inv.material || "";
-        document.getElementById("sQty").value = inv.qty || 0;
-        document.getElementById("sCustomer").value = inv.customer || "";
-        document.getElementById("sSellAmount").value = inv.sellAmount || 0;
-        document.getElementById("sPaidAmount").value = inv.paidAmount || 0;
-        document.getElementById("sDueDate").value = inv.dueDate || "";
-        document.getElementById("saveSaleBtn").textContent = "تحديث فاتورة البيع";
-        document.getElementById("cancelSaleEdit").style.display = "inline-flex";
+        document.getElementById("sBags").value = inv.bags || 0;
+        document.getElementById("sCustomer").value = inv.party || "";
+        sSellTotal.value = inv.total || 0;
+        sSellPaid.value = inv.paid || 0;
+        calcSaleRem();
+        sDatePicker.setValue(inv.dueDate || "");
       }
       window.scrollTo({ top: 0, behavior: "smooth" });
     };
 
     window.deleteInvoice = async (id) => {
-      if (!isAdmin) return alert("هذا الحساب مخصص للرؤية فقط.");
-      if (confirm("هل أنت متأكد من حذف هذه الفاتورة؟")) {
+      const inv = allInvoices.find(x => x.id === id);
+      if (!inv) return;
+      if (confirm("هل أنت متأكد من حذف هذه الفاتورة؟ سيتم توثيق الحذف في سجل العمليات.")) {
         await deleteDoc(doc(db, "invoices", id));
+        await writeAuditLog("حذف فاتورة", inv.entryType || "invoice", `${inv.party || ""} — ${inv.material || ""}`, inv.total || 0);
       }
     };
 
+    function renderLogs() {
+      const q = document.getElementById("logSearch").value.trim().toLowerCase();
+      const rows = allLogs.filter(l => {
+        const hay = `${l.action || ""} ${l.summary || ""} ${l.actor || ""}`.toLowerCase();
+        return !q || hay.includes(q);
+      });
+      document.getElementById("logsBody").innerHTML = rows.map(l => {
+        const timeText = l.createdAt?.toDate ? l.createdAt.toDate().toLocaleString("ar-IQ") : "الآن";
+        return `
+          <tr>
+            <td><strong>${l.action || ""}</strong></td>
+            <td>${l.entryType === "purchase" ? "شراء" : l.entryType === "sale" ? "بيع" : "نظام"}</td>
+            <td>${l.summary || ""}</td>
+            <td>${fmt(l.amount)}</td>
+            <td>${l.actor || ""}</td>
+            <td>${timeText}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
     document.getElementById("searchInput").addEventListener("input", renderAll);
     document.getElementById("typeFilter").addEventListener("change", renderAll);
-    document.getElementById("statusFilter").addEventListener("change", renderAll);
-    document.getElementById("supplierSearch").addEventListener("input", renderSuppliers);
-    document.getElementById("customerSearch").addEventListener("input", () => {
-      renderCustomers(new Date().toISOString().slice(0, 10));
-    });
+    document.getElementById("supplierSearch").addEventListener("input", renderAll);
+    document.getElementById("customerSearch").addEventListener("input", renderAll);
+    document.getElementById("logSearch").addEventListener("input", renderLogs);
   </script>
 </body>
 </html>
