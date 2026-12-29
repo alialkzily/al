@@ -74,8 +74,8 @@
     .field input:focus, .field select:focus { border-color: var(--gold-600); background: #fff; }
 
     .btn {
-      border: none; border-radius: var(--radius-md); padding: 11px 18px; font-family: inherit;
-      font-weight: 800; font-size: 14px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      border: none; border-radius: var(--radius-md); padding: 10px 16px; font-family: inherit;
+      font-weight: 800; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
     }
     .btn-gold { background: linear-gradient(135deg, var(--gold-500), var(--gold-600)); color: var(--navy-950); }
     .btn-green { background: linear-gradient(135deg, #16a34a, var(--green-700)); color: #fff; }
@@ -109,13 +109,46 @@
     .topbar {
       background: var(--surface); border: 1px solid var(--border-light); border-top: 3px solid var(--gold-500);
       border-radius: var(--radius-lg); padding: 16px 22px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
-      box-shadow: var(--shadow-sm); margin-bottom: 22px;
+      box-shadow: var(--shadow-sm); margin-bottom: 22px; position: relative;
     }
     .topbar-title h1 { font-size: 20px; font-weight: 800; color: var(--navy-900); }
     .topbar-title p { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
     .topbar-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .welcome-pill { background: var(--gold-soft); border: 1px solid var(--gold-border); color: var(--navy-900); padding: 8px 16px; border-radius: 999px; font-size: 13px; font-weight: 800; }
     .vault-pill { background: var(--navy-900); color: var(--gold-400); padding: 8px 14px; border-radius: 999px; font-size: 12px; font-weight: 800; direction: ltr; font-variant-numeric: tabular-nums; }
+    .session-pill { background: var(--surface-alt); border: 1px solid var(--border-light); color: var(--text-muted); padding: 7px 12px; border-radius: 999px; font-size: 11px; font-weight: 700; direction: ltr; }
+
+    /* جرس الإشعارات */
+    .notif-wrap { position: relative; }
+    .bell-btn {
+      width: 42px; height: 42px; border-radius: 50%; border: 1.5px solid var(--gold-border);
+      background: var(--surface-alt); color: var(--navy-900); font-size: 18px; cursor: pointer;
+      display: grid; place-items: center; position: relative;
+    }
+    .bell-badge {
+      position: absolute; top: -4px; left: -4px; min-width: 20px; height: 20px; padding: 0 5px;
+      border-radius: 999px; background: var(--red-600); color: #fff; font-size: 11px; font-weight: 800;
+      display: none; align-items: center; justify-content: center; direction: ltr;
+    }
+    .bell-badge.show { display: flex; }
+    .notif-dropdown {
+      position: absolute; top: 50px; left: 0; width: 370px; max-width: 92vw;
+      background: var(--surface); border: 1px solid var(--gold-border); border-radius: 18px;
+      box-shadow: 0 20px 45px rgba(8,18,41,0.2); z-index: 950; display: none; overflow: hidden;
+    }
+    .notif-dropdown.open { display: block; }
+    .notif-head {
+      background: var(--navy-900); color: var(--gold-400); padding: 12px 16px;
+      display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 800;
+    }
+    .notif-list { max-height: 360px; overflow-y: auto; }
+    .notif-item {
+      padding: 12px 16px; border-bottom: 1px solid var(--border-light); font-size: 12px;
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .notif-item.unread { background: var(--gold-soft); }
+    .notif-item strong { color: var(--navy-900); font-size: 13px; }
+    .notif-meta { display: flex; justify-content: space-between; color: var(--text-muted); font-size: 11px; direction: ltr; }
 
     .view-section { display: none; }
     .view-section.active { display: block; }
@@ -134,6 +167,14 @@
     .panel-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border-light); }
     .panel-header h3 { font-size: 16px; font-weight: 800; color: var(--navy-900); display: flex; align-items: center; gap: 8px; }
     .panel-header h3::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--gold-500); display: inline-block; }
+
+    .req-card {
+      border: 1.5px solid var(--gold-border); background: var(--surface-alt); border-radius: 14px;
+      padding: 14px 16px; margin-bottom: 12px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .req-info strong { font-size: 14px; color: var(--navy-900); display: block; }
+    .req-info span { font-size: 12px; color: var(--text-muted); }
+    .req-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 
     .invoice-launchers { display: grid; grid-template-columns: repeat(2, minmax(220px, 1fr)); gap: 16px; }
     .launcher-btn { padding: 18px 20px; border-radius: 16px; font-size: 16px; }
@@ -162,6 +203,9 @@
     .tag-credit { background: var(--red-bg); color: var(--red-700); }
     .tag-purchase { background: var(--green-bg); color: var(--green-700); }
     .tag-sale { background: var(--red-bg); color: var(--red-700); }
+    .tag-pending { background: var(--warning-bg); color: var(--warning); }
+    .tag-approved { background: var(--green-bg); color: var(--green-700); }
+    .tag-rejected { background: var(--red-bg); color: var(--red-700); }
 
     .modal-backdrop { position: fixed; inset: 0; background: rgba(8, 18, 41, 0.58); display: none; align-items: center; justify-content: center; padding: 18px; z-index: 999; }
     .modal-backdrop.open { display: flex; }
@@ -219,7 +263,7 @@
           <div class="brand-icon">GT</div>
           <div>
             <h2>Grain Trade</h2>
-            <span>المعاملات بالدينار العراقي</span>
+            <span>النظام الذكي</span>
           </div>
         </div>
         <nav class="nav-list">
@@ -229,7 +273,7 @@
           <button class="nav-btn" data-view="customersView">الزبائن</button>
           <button class="nav-btn" data-view="logsView">سجل العمليات</button>
         </nav>
-        <div class="sidebar-footer">جميع المبالغ بالدينار العراقي (IQD)<br>مزامنة لحظية Firebase</div>
+        <div class="sidebar-footer">تسجيل خروج تلقائي كل 24 ساعة<br>موافقة جماعية لعمليات القاصة</div>
       </aside>
 
       <main class="main">
@@ -239,6 +283,20 @@
             <p id="pageSubtitle">اختر نوع الفاتورة أو راجع رصيد القاصة (IQD)</p>
           </div>
           <div class="topbar-right">
+            <div class="notif-wrap">
+              <button class="bell-btn" id="bellBtn" title="الإشعارات">
+                🔔
+                <span class="bell-badge" id="bellBadge">0</span>
+              </button>
+              <div class="notif-dropdown" id="notifDropdown">
+                <div class="notif-head">
+                  <span>إشعارات النظام للجميع</span>
+                  <button class="btn btn-outline" style="padding:3px 9px;font-size:11px;" id="markAllReadBtn">تحديد الكل كمقروء</button>
+                </div>
+                <div class="notif-list" id="notifList"></div>
+              </div>
+            </div>
+            <span class="session-pill" id="sessionTimerPill">24h: 24:00</span>
             <span class="vault-pill" id="topVaultBalance">Vault: 0 IQD</span>
             <span class="welcome-pill" id="welcomeText">مرحبا</span>
             <button class="btn btn-danger-soft" id="logoutBtn">تسجيل خروج</button>
@@ -349,24 +407,29 @@
           </div>
 
           <div class="panel">
-            <div class="panel-header"><h3>إيداع رأس مال أو سحب أرباح من القاصة (IQD)</h3></div>
+            <div class="panel-header"><h3>تقديم طلب إيداع رأس مال أو سحب أرباح (يتطلب موافقة باقي المستخدمين)</h3></div>
             <div class="form-grid">
               <form id="capitalForm" class="field" style="background:var(--surface-alt);padding:14px;border-radius:14px;border:1px solid var(--border-light);">
-                <label>إيداع رأس مال في القاصة (IQD)</label>
+                <label>طلب إيداع رأس مال (IQD)</label>
                 <div style="display:flex;gap:8px;">
                   <input id="capitalAmount" class="money-input" type="text" inputmode="numeric" required placeholder="1,000,000" />
-                  <button class="btn btn-green" type="submit">إيداع</button>
+                  <button class="btn btn-green" type="submit">إرسال طلب إيداع</button>
                 </div>
               </form>
 
               <form id="withdrawProfitForm" class="field" style="background:var(--surface-alt);padding:14px;border-radius:14px;border:1px solid var(--border-light);">
-                <label>سحب أرباح من القاصة (IQD)</label>
+                <label>طلب سحب أرباح (IQD)</label>
                 <div style="display:flex;gap:8px;">
                   <input id="withdrawAmount" class="money-input" type="text" inputmode="numeric" required placeholder="250,000" />
-                  <button class="btn btn-gold" type="submit">سحب أرباح</button>
+                  <button class="btn btn-gold" type="submit">إرسال طلب سحب</button>
                 </div>
               </form>
             </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header"><h3>طلبات القاصة المعلّقة والسابقة</h3></div>
+            <div id="vaultRequestsList"></div>
           </div>
 
           <div class="panel">
@@ -438,7 +501,7 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
     import {
-      getFirestore, collection, doc, runTransaction, onSnapshot, query, orderBy, serverTimestamp
+      getFirestore, collection, doc, runTransaction, onSnapshot, query, orderBy, serverTimestamp, writeBatch
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
     const firebaseConfig = {
@@ -450,6 +513,12 @@
       appId: "1:33252921272:web:687670b51850ed3889c94d"
     };
 
+    const STAFF_EMAILS = [
+      "trt1980@gmail.com",
+      "aliallaban@gmail.com",
+      "alialkzily@gmail.com"
+    ];
+
     const WELCOME_MAP = {
       "trt1980@gmail.com": "مرحبا ترتيب الغزالي",
       "aliallaban@gmail.com": "مرحبا علي اللبان",
@@ -457,43 +526,61 @@
       "alialkzily@gmail.com": "مرحبا علي الغزالي"
     };
 
+    const SESSION_MAX_MS = 24 * 60 * 60 * 1000;
+    const SESSION_KEY = "gt_session_start_v1";
+
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
 
     let unsubs = [];
-    let allInvoices = [], allTxns = [], allLogs = [];
+    let allInvoices = [], allTxns = [], allLogs = [], allRequests = [], allNotifs = [];
     let vaultState = { balance: 0, capitalTotal: 0, withdrawalsTotal: 0 };
     let currentUserEmail = "";
     let activeSettlement = null;
+    let sessionInterval = null;
 
-    // تحويل أي أرقام عربية/هندية إلى إنكليزية (0-9) وتنسيق الفواصل الإنكليزية
     const toEnglishDigits = (str) => String(str || "")
       .replace(/[٠-٩]/g, d => String(d.charCodeAt(0) - 1632))
       .replace(/[۰-۹]/g, d => String(d.charCodeAt(0) - 1776));
-
-    const formatSep = (num) => {
-      const clean = toEnglishDigits(Math.round(Number(num) || 0)).replace(/\D/g, "");
-      return clean.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-    };
-    const parseMoney = (val) => {
-      const digits = toEnglishDigits(val).replace(/[^\d]/g, "");
-      return digits ? Number(digits) : 0;
-    };
+    const formatSep = (num) => toEnglishDigits(Math.round(Number(num) || 0)).replace(/\D/g, "").replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    const parseMoney = (val) => { const d = toEnglishDigits(val).replace(/[^\d]/g, ""); return d ? Number(d) : 0; };
     const fmt = (n) => `${formatSep(n)} IQD`;
     const fmtNum = (n) => formatSep(n);
+    const fmtDateTimeEn = (ts) => ts?.toDate ? ts.toDate().toLocaleString("en-GB") : "Now";
 
     document.querySelectorAll(".money-input").forEach(input => {
       if (input.readOnly) return;
       input.addEventListener("input", () => {
-        const digits = toEnglishDigits(input.value).replace(/[^\d]/g, "");
-        input.value = digits ? digits.replace(/\B(?=(\d{3})+(?!\d))/g, ",") : "";
+        const d = toEnglishDigits(input.value).replace(/[^\d]/g, "");
+        input.value = d ? d.replace(/\B(?=(\d{3})+(?!\d))/g, ",") : "";
       });
     });
 
     const vaultRef = doc(db, "treasury", "main");
 
-    // منتقي التاريخ المتدرج (أرقام إنكليزية)
+    // إدارة جلسة الـ 24 ساعة
+    function startSessionTimer() {
+      clearInterval(sessionInterval);
+      const tick = () => {
+        const started = Number(localStorage.getItem(SESSION_KEY) || 0);
+        if (!started) return;
+        const left = SESSION_MAX_MS - (Date.now() - started);
+        if (left <= 0) {
+          localStorage.removeItem(SESSION_KEY);
+          alert("انتهت صلاحية الجلسة (24 ساعة). سيتم تسجيل الخروج تلقائياً.");
+          signOut(auth);
+          return;
+        }
+        const hrs = String(Math.floor(left / 3600000)).padStart(2, "0");
+        const mins = String(Math.floor((left % 3600000) / 60000)).padStart(2, "0");
+        document.getElementById("sessionTimerPill").textContent = `24h: ${hrs}:${mins}`;
+      };
+      tick();
+      sessionInterval = setInterval(tick, 60000);
+    }
+
+    // منتقي التاريخ المتدرج
     function setupCascadeDate(yearId, monthId, dayId, previewId) {
       const yEl = document.getElementById(yearId), mEl = document.getElementById(monthId), dEl = document.getElementById(dayId), pEl = document.getElementById(previewId);
       const nowYear = new Date().getFullYear();
@@ -525,6 +612,7 @@
     const pDatePicker = setupCascadeDate("pYear", "pMonth", "pDay", "pDatePreview");
     const sDatePicker = setupCascadeDate("sYear", "sMonth", "sDay", "sDatePreview");
 
+    // التنقل
     document.querySelectorAll(".nav-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
@@ -535,6 +623,24 @@
       });
     });
 
+    // جرس الإشعارات
+    const bellBtn = document.getElementById("bellBtn");
+    const notifDropdown = document.getElementById("notifDropdown");
+    bellBtn.addEventListener("click", (e) => { e.stopPropagation(); notifDropdown.classList.toggle("open"); });
+    document.addEventListener("click", () => notifDropdown.classList.remove("open"));
+    notifDropdown.addEventListener("click", (e) => e.stopPropagation());
+
+    document.getElementById("markAllReadBtn").addEventListener("click", async () => {
+      const unread = allNotifs.filter(n => !(n.readBy || []).includes(currentUserEmail));
+      if (!unread.length) return;
+      const batch = writeBatch(db);
+      for (const n of unread) {
+        batch.update(doc(db, "notifications", n.id), { readBy: [...new Set([...(n.readBy || []), currentUserEmail])] });
+      }
+      await batch.commit();
+    });
+
+    // النماذج
     const purchaseBox = document.getElementById("purchaseBox"), saleBox = document.getElementById("saleBox"), closeFormBtn = document.getElementById("closeFormBtn");
     document.getElementById("openPurchaseBtn").addEventListener("click", () => { purchaseBox.classList.add("open"); saleBox.classList.remove("open"); closeFormBtn.style.display = "inline-flex"; });
     document.getElementById("openSaleBtn").addEventListener("click", () => { saleBox.classList.add("open"); purchaseBox.classList.remove("open"); closeFormBtn.style.display = "inline-flex"; });
@@ -548,23 +654,31 @@
     const calcS = () => { sSellRemaining.value = formatSep(Math.max(0, parseMoney(sSellTotal.value) - parseMoney(sSellPaid.value))); };
     sSellTotal.addEventListener("input", calcS); sSellPaid.addEventListener("input", calcS);
 
+    // Auth
     const toEmail = (v) => { const c = v.trim().toLowerCase(); return c.includes("@") ? c : `${c}@gmail.com`; };
     document.getElementById("loginForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       document.getElementById("authError").style.display = "none";
-      try { await signInWithEmailAndPassword(auth, toEmail(document.getElementById("username").value), document.getElementById("password").value); }
-      catch { const el = document.getElementById("authError"); el.textContent = "بيانات الدخول غير صحيحة."; el.style.display = "block"; }
+      try {
+        await signInWithEmailAndPassword(auth, toEmail(document.getElementById("username").value), document.getElementById("password").value);
+        localStorage.setItem(SESSION_KEY, String(Date.now()));
+      } catch {
+        const el = document.getElementById("authError"); el.textContent = "بيانات الدخول غير صحيحة."; el.style.display = "block";
+      }
     });
-    document.getElementById("logoutBtn").addEventListener("click", () => signOut(auth));
+    document.getElementById("logoutBtn").addEventListener("click", () => { localStorage.removeItem(SESSION_KEY); signOut(auth); });
 
     onAuthStateChanged(auth, (user) => {
       if (user) {
+        if (!localStorage.getItem(SESSION_KEY)) localStorage.setItem(SESSION_KEY, String(Date.now()));
         currentUserEmail = (user.email || "").toLowerCase();
         document.getElementById("welcomeText").textContent = WELCOME_MAP[currentUserEmail] || "مرحبا";
         document.getElementById("authScreen").style.display = "none";
         document.getElementById("appScreen").style.display = "block";
+        startSessionTimer();
         startListeners();
       } else {
+        clearInterval(sessionInterval);
         unsubs.forEach(u => u()); unsubs = [];
         document.getElementById("appScreen").style.display = "none";
         document.getElementById("authScreen").style.display = "flex";
@@ -581,9 +695,17 @@
         allInvoices = snap.docs.map(d => ({ id: d.id, ...d.data() }));
         renderAll();
       }));
+      unsubs.push(onSnapshot(query(collection(db, "treasury_requests"), orderBy("createdAt", "desc")), (snap) => {
+        allRequests = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        renderRequests();
+      }));
       unsubs.push(onSnapshot(query(collection(db, "treasury_txns"), orderBy("createdAt", "desc")), (snap) => {
         allTxns = snap.docs.map(d => ({ id: d.id, ...d.data() }));
         renderVaultTxns();
+      }));
+      unsubs.push(onSnapshot(query(collection(db, "notifications"), orderBy("createdAt", "desc")), (snap) => {
+        allNotifs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        renderNotifications();
       }));
       unsubs.push(onSnapshot(query(collection(db, "audit_logs"), orderBy("createdAt", "desc")), (snap) => {
         allLogs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
@@ -597,45 +719,119 @@
       return "credit";
     }
 
-    async function adjustVault(kind, rawAmount, note) {
+    // إنشاء طلب إيداع رأس مال أو سحب أرباح (يتطلب موافقة البقية)
+    async function createVaultRequest(kind, rawAmount) {
       const amt = parseMoney(rawAmount);
       if (amt <= 0) throw new Error("أدخل مبلغاً أكبر من صفر.");
+      if (kind === "profit_withdraw" && amt > Number(vaultState.balance || 0)) {
+        throw new Error("المبلغ المطلوب سحبه يتجاوز رصيد القاصة الحالي.");
+      }
+      const otherStaff = STAFF_EMAILS.filter(e => e !== currentUserEmail);
+      const requiredApprovals = Math.max(1, otherStaff.length);
 
       await runTransaction(db, async (tx) => {
-        const snap = await tx.get(vaultRef);
-        const cur = snap.exists() ? snap.data() : { balance: 0, capitalTotal: 0, withdrawalsTotal: 0 };
-        const before = Number(cur.balance || 0);
-        let after = before;
-        let capitalTotal = Number(cur.capitalTotal || 0);
-        let withdrawalsTotal = Number(cur.withdrawalsTotal || 0);
-
-        if (kind === "capital_in") { after = before + amt; capitalTotal += amt; }
-        else if (kind === "profit_withdraw") {
-          if (before < amt) throw new Error("رصيد القاصة غير كافٍ لسحب هذا المبلغ.");
-          after = before - amt; withdrawalsTotal += amt;
-        }
-
-        tx.set(vaultRef, { balance: after, capitalTotal, withdrawalsTotal, updatedAt: serverTimestamp() }, { merge: true });
-        tx.set(doc(collection(db, "treasury_txns")), { kind, amount: amt, before, after, note, actor: currentUserEmail, createdAt: serverTimestamp() });
+        const reqRef = doc(collection(db, "treasury_requests"));
+        const label = kind === "capital_in" ? "إيداع رأس مال" : "سحب أرباح";
+        tx.set(reqRef, {
+          kind, amount: amt, requester: currentUserEmail,
+          status: "pending", approvals: [], rejections: [], requiredApprovals,
+          createdAt: serverTimestamp()
+        });
+        tx.set(doc(collection(db, "notifications")), {
+          title: `طلب ${label} بانتظار الموافقة`,
+          body: `${currentUserEmail} يطلب ${label} بقيمة ${fmt(amt)}`,
+          actor: currentUserEmail, readBy: [currentUserEmail], createdAt: serverTimestamp()
+        });
         tx.set(doc(collection(db, "audit_logs")), {
-          action: kind === "capital_in" ? "إيداع رأس مال" : "سحب أرباح",
-          entryType: "treasury", summary: note, amount: amt, actor: currentUserEmail, createdAt: serverTimestamp()
+          action: `طلب ${label}`, entryType: "treasury_request", summary: `بانتظار موافقة (${requiredApprovals})`,
+          amount: amt, actor: currentUserEmail, createdAt: serverTimestamp()
         });
       });
     }
 
     document.getElementById("capitalForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      try { await adjustVault("capital_in", document.getElementById("capitalAmount").value, "إيداع رأس مال في القاصة"); e.target.reset(); }
+      try { await createVaultRequest("capital_in", document.getElementById("capitalAmount").value); e.target.reset(); alert("تم إرسال طلب الإيداع وإشعار الجميع للموافقة."); }
       catch (err) { alert(err.message); }
     });
 
     document.getElementById("withdrawProfitForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      try { await adjustVault("profit_withdraw", document.getElementById("withdrawAmount").value, "سحب أرباح من القاصة"); e.target.reset(); }
+      try { await createVaultRequest("profit_withdraw", document.getElementById("withdrawAmount").value); e.target.reset(); alert("تم إرسال طلب السحب وإشعار الجميع للموافقة."); }
       catch (err) { alert(err.message); }
     });
 
+    // التصويت على طلب القاصة (موافقة / رفض) وتنفيذ المعاملة عند اكتمال النصاب
+    window.voteVaultRequest = async (reqId, decision) => {
+      try {
+        await runTransaction(db, async (tx) => {
+          const reqRef = doc(db, "treasury_requests", reqId);
+          const rSnap = await tx.get(reqRef);
+          if (!rSnap.exists()) throw new Error("الطلب غير موجود.");
+          const req = rSnap.data();
+          if (req.status !== "pending") throw new Error("تم حسم هذا الطلب مسبقاً.");
+          if (req.requester === currentUserEmail) throw new Error("لا يمكن لمقدّم الطلب الموافقة على طلبه بنفسه.");
+
+          const approvals = new Set(req.approvals || []);
+          const rejections = new Set(req.rejections || []);
+          if (decision === "reject") {
+            rejections.add(currentUserEmail);
+            tx.update(reqRef, { status: "rejected", rejections: [...rejections], decidedAt: serverTimestamp() });
+            tx.set(doc(collection(db, "notifications")), {
+              title: "تم رفض طلب القاصة",
+              body: `${currentUserEmail} رفض طلب ${req.kind === "capital_in" ? "إيداع رأس مال" : "سحب أرباح"} (${fmt(req.amount)})`,
+              actor: currentUserEmail, readBy: [currentUserEmail], createdAt: serverTimestamp()
+            });
+            return;
+          }
+
+          approvals.add(currentUserEmail);
+          const required = Number(req.requiredApprovals || 1);
+          if (approvals.size >= required) {
+            const vSnap = await tx.get(vaultRef);
+            const cur = vSnap.exists() ? vSnap.data() : { balance: 0, capitalTotal: 0, withdrawalsTotal: 0 };
+            const before = Number(cur.balance || 0);
+            const amt = Number(req.amount || 0);
+            let after = before;
+            let capitalTotal = Number(cur.capitalTotal || 0);
+            let withdrawalsTotal = Number(cur.withdrawalsTotal || 0);
+
+            if (req.kind === "capital_in") { after = before + amt; capitalTotal += amt; }
+            else {
+              if (before < amt) throw new Error("رصيد القاصة غير كافٍ لإتمام السحب.");
+              after = before - amt; withdrawalsTotal += amt;
+            }
+
+            tx.set(vaultRef, { balance: after, capitalTotal, withdrawalsTotal, updatedAt: serverTimestamp() }, { merge: true });
+            tx.update(reqRef, { status: "approved", approvals: [...approvals], executedAt: serverTimestamp() });
+            tx.set(doc(collection(db, "treasury_txns")), {
+              kind: req.kind, amount: amt, before, after,
+              note: `معتمد جماعياً (مقدم الطلب: ${req.requester})`,
+              actor: currentUserEmail, createdAt: serverTimestamp()
+            });
+            tx.set(doc(collection(db, "notifications")), {
+              title: "تم تنفيذ عملية القاصة بنجاح",
+              body: `اعتماد ${req.kind === "capital_in" ? "إيداع رأس مال" : "سحب أرباح"} بقيمة ${fmt(amt)}`,
+              actor: currentUserEmail, readBy: [currentUserEmail], createdAt: serverTimestamp()
+            });
+            tx.set(doc(collection(db, "audit_logs")), {
+              action: req.kind === "capital_in" ? "اعتماد إيداع رأس مال" : "اعتماد سحب أرباح",
+              entryType: "treasury", summary: `مقدم الطلب: ${req.requester}`, amount: amt,
+              actor: currentUserEmail, createdAt: serverTimestamp()
+            });
+          } else {
+            tx.update(reqRef, { approvals: [...approvals] });
+            tx.set(doc(collection(db, "notifications")), {
+              title: "موافقة جزئية على طلب القاصة",
+              body: `${currentUserEmail} وافق على الطلب (${approvals.size}/${required})`,
+              actor: currentUserEmail, readBy: [currentUserEmail], createdAt: serverTimestamp()
+            });
+          }
+        });
+      } catch (err) { alert(err.message); }
+    };
+
+    // فواتير الشراء والبيع مع إشعار الجميع
     document.getElementById("purchaseForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const dueDate = pDatePicker.getValue();
@@ -658,6 +854,7 @@
           tx.set(vaultRef, { ...cur, balance: after, updatedAt: serverTimestamp() }, { merge: true });
           tx.set(doc(collection(db, "invoices")), { entryType: "purchase", material, bags, party, total, paid, remaining: rem, dueDate, status: computeStatus(total, paid), actor: currentUserEmail, createdAt: serverTimestamp() });
           if (paid > 0) tx.set(doc(collection(db, "treasury_txns")), { kind: "purchase_out", amount: paid, before, after, note: `فاتورة شراء: ${party} — ${material}`, actor: currentUserEmail, createdAt: serverTimestamp() });
+          tx.set(doc(collection(db, "notifications")), { title: "فاتورة شراء جديدة", body: `${currentUserEmail} سجل شراء من ${party} (${fmt(total)})`, actor: currentUserEmail, readBy: [currentUserEmail], createdAt: serverTimestamp() });
           tx.set(doc(collection(db, "audit_logs")), { action: "إنشاء فاتورة شراء", entryType: "purchase", summary: `${party} — ${material}`, amount: total, actor: currentUserEmail, createdAt: serverTimestamp() });
         });
         e.target.reset(); pDatePicker.reset(); calcP();
@@ -685,12 +882,14 @@
           tx.set(vaultRef, { ...cur, balance: after, updatedAt: serverTimestamp() }, { merge: true });
           tx.set(doc(collection(db, "invoices")), { entryType: "sale", material, bags, party, total, paid, remaining: rem, dueDate, status: computeStatus(total, paid), actor: currentUserEmail, createdAt: serverTimestamp() });
           if (paid > 0) tx.set(doc(collection(db, "treasury_txns")), { kind: "customer_pay_in", amount: paid, before, after, note: `فاتورة بيع: ${party} — ${material}`, actor: currentUserEmail, createdAt: serverTimestamp() });
+          tx.set(doc(collection(db, "notifications")), { title: "فاتورة بيع جديدة", body: `${currentUserEmail} سجل بيعاً للزبون ${party} (${fmt(total)})`, actor: currentUserEmail, readBy: [currentUserEmail], createdAt: serverTimestamp() });
           tx.set(doc(collection(db, "audit_logs")), { action: "إنشاء فاتورة بيع", entryType: "sale", summary: `${party} — ${material}`, amount: total, actor: currentUserEmail, createdAt: serverTimestamp() });
         });
         e.target.reset(); sDatePicker.reset(); calcS();
       } catch (err) { alert(err.message); }
     });
 
+    // التسديد
     const modal = document.getElementById("settlementModal"), modeEl = document.getElementById("settlementMode"), amountEl = document.getElementById("settlementAmount");
     window.openSettlement = (type, encodedName, remaining) => {
       activeSettlement = { type, name: decodeURIComponent(encodedName), remaining: Number(remaining) };
@@ -744,6 +943,7 @@
 
           tx.set(vaultRef, { ...cur, balance: after, updatedAt: serverTimestamp() }, { merge: true });
           tx.set(doc(collection(db, "treasury_txns")), { kind: type === "purchase" ? "supplier_pay_out" : "customer_pay_in", amount: payAmount, before, after, note: `${modeEl.value === "full" ? "تسديد كلي" : "تسديد جزئي"}: ${name}`, actor: currentUserEmail, createdAt: serverTimestamp() });
+          tx.set(doc(collection(db, "notifications")), { title: "عملية تسديد", body: `${currentUserEmail} سدد ${fmt(payAmount)} (${name})`, actor: currentUserEmail, readBy: [currentUserEmail], createdAt: serverTimestamp() });
           tx.set(doc(collection(db, "audit_logs")), { action: modeEl.value === "full" ? "تسديد كلي" : "تسديد جزئي", entryType: type, summary: name, amount: payAmount, actor: currentUserEmail, createdAt: serverTimestamp() });
         });
         closeModal();
@@ -755,9 +955,51 @@
       if (!inv || !confirm("تأكيد حذف الفاتورة وتوثيق العملية؟")) return;
       await runTransaction(db, async (tx) => {
         tx.delete(doc(db, "invoices", id));
+        tx.set(doc(collection(db, "notifications")), { title: "حذف فاتورة", body: `${currentUserEmail} حذف فاتورة ${inv.party || ""} (${fmt(inv.total)})`, actor: currentUserEmail, readBy: [currentUserEmail], createdAt: serverTimestamp() });
         tx.set(doc(collection(db, "audit_logs")), { action: "حذف فاتورة", entryType: inv.entryType || "invoice", summary: `${inv.party || ""} — ${inv.material || ""}`, amount: Number(inv.total || 0), actor: currentUserEmail, createdAt: serverTimestamp() });
       });
     };
+
+    function renderNotifications() {
+      const unreadCount = allNotifs.filter(n => !(n.readBy || []).includes(currentUserEmail)).length;
+      const badge = document.getElementById("bellBadge");
+      badge.textContent = fmtNum(unreadCount);
+      badge.classList.toggle("show", unreadCount > 0);
+
+      document.getElementById("notifList").innerHTML = allNotifs.slice(0, 30).map(n => {
+        const isUnread = !(n.readBy || []).includes(currentUserEmail);
+        return `
+          <div class="notif-item ${isUnread ? "unread" : ""}">
+            <strong>${n.title || ""}</strong>
+            <span>${n.body || ""}</span>
+            <div class="notif-meta"><span>${n.actor || ""}</span><span>${fmtDateTimeEn(n.createdAt)}</span></div>
+          </div>
+        `;
+      }).join("") || `<div class="notif-item">لا توجد إشعارات حالياً.</div>`;
+    }
+
+    function renderRequests() {
+      const stMap = { pending: `<span class="tag tag-pending">بانتظار الموافقة</span>`, approved: `<span class="tag tag-approved">معتمد ومنفّذ</span>`, rejected: `<span class="tag tag-rejected">مرفوض</span>` };
+      document.getElementById("vaultRequestsList").innerHTML = allRequests.map(r => {
+        const typeLabel = r.kind === "capital_in" ? "إيداع رأس مال" : "سحب أرباح";
+        const approvals = r.approvals || [];
+        const canVote = r.status === "pending" && r.requester !== currentUserEmail && !approvals.includes(currentUserEmail);
+        return `
+          <div class="req-card">
+            <div class="req-info">
+              <strong>${typeLabel}: ${fmt(r.amount)} ${stMap[r.status] || ""}</strong>
+              <span>مقدم الطلب: ${r.requester} | الموافقات: ${approvals.length}/${r.requiredApprovals || 1} | ${fmtDateTimeEn(r.createdAt)}</span>
+            </div>
+            <div class="req-actions">
+              ${canVote ? `
+                <button class="btn btn-green" onclick="window.voteVaultRequest('${r.id}','approve')">موافقة</button>
+                <button class="btn btn-red" onclick="window.voteVaultRequest('${r.id}','reject')">رفض</button>
+              ` : ""}
+            </div>
+          </div>
+        `;
+      }).join("") || `<p style="color:var(--text-muted);font-size:13px;">لا توجد طلبات قاصة حالياً.</p>`;
+    }
 
     function renderVault() {
       const b = fmt(vaultState.balance);
@@ -822,15 +1064,7 @@
       `).join("");
     }
 
-    const kindMap = {
-      capital_in: "إيداع رأس مال",
-      profit_withdraw: "سحب أرباح",
-      purchase_out: "سحب فاتورة شراء",
-      supplier_pay_out: "تسديد مورد",
-      customer_pay_in: "استرجاع/تحصيل زبون"
-    };
-
-    const fmtDateTimeEn = (ts) => ts?.toDate ? ts.toDate().toLocaleString("en-GB") : "Now";
+    const kindMap = { capital_in: "إيداع رأس مال", profit_withdraw: "سحب أرباح", purchase_out: "سحب فاتورة شراء", supplier_pay_out: "تسديد مورد", customer_pay_in: "استرجاع/تحصيل زبون" };
 
     function renderVaultTxns() {
       document.getElementById("vaultTxnsBody").innerHTML = allTxns.map(t => `
