@@ -121,7 +121,7 @@
     /* جرس الإشعارات */
     .notif-wrap { position: relative; }
     .bell-btn {
-      width: 42px; height: 42px; border-radius: 50%; border: 1.5px solid var(--gold-border);
+      width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--gold-border);
       background: var(--surface-alt); color: var(--navy-900); font-size: 18px; cursor: pointer;
       display: grid; place-items: center; position: relative;
     }
@@ -132,23 +132,23 @@
     }
     .bell-badge.show { display: flex; }
     .notif-dropdown {
-      position: absolute; top: 50px; left: 0; width: 370px; max-width: 92vw;
-      background: var(--surface); border: 1px solid var(--gold-border); border-radius: 18px;
-      box-shadow: 0 20px 45px rgba(8,18,41,0.2); z-index: 950; display: none; overflow: hidden;
+      position: fixed; top: 74px; left: 16px; width: 390px; max-width: calc(100vw - 32px);
+      background: var(--surface); border: 1.5px solid var(--gold-border); border-radius: 18px;
+      box-shadow: 0 24px 60px rgba(8,18,41,0.28); z-index: 1200; display: none; overflow: hidden;
     }
     .notif-dropdown.open { display: block; }
     .notif-head {
       background: var(--navy-900); color: var(--gold-400); padding: 12px 16px;
-      display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 800;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; font-weight: 800;
     }
-    .notif-list { max-height: 360px; overflow-y: auto; }
+    .notif-list { max-height: 60vh; overflow-y: auto; }
     .notif-item {
       padding: 12px 16px; border-bottom: 1px solid var(--border-light); font-size: 12px;
-      display: flex; flex-direction: column; gap: 4px;
+      display: flex; flex-direction: column; gap: 4px; overflow-wrap: anywhere;
     }
     .notif-item.unread { background: var(--gold-soft); }
     .notif-item strong { color: var(--navy-900); font-size: 13px; }
-    .notif-meta { display: flex; justify-content: space-between; color: var(--text-muted); font-size: 11px; direction: ltr; }
+    .notif-meta { display: flex; justify-content: space-between; gap: 8px; color: var(--text-muted); font-size: 11px; direction: ltr; flex-wrap: wrap; }
 
     .view-section { display: none; }
     .view-section.active { display: block; }
@@ -182,9 +182,17 @@
     .form-box.open { display: block; }
     .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 12px; }
 
-    .cascade-date { background: var(--surface-alt); border: 1.5px solid var(--gold-border); border-radius: 14px; padding: 12px; grid-column: span 2; }
-    .cascade-date-head { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 12px; font-weight: 800; color: var(--navy-900); }
-    .cascade-selects { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    /* خانة التاريخ الاحترافية */
+    .date-box {
+      background: var(--surface-alt); border: 1.5px solid var(--gold-border);
+      border-radius: 14px; padding: 12px 14px; grid-column: span 2;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .date-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; font-weight: 800; color: var(--navy-900); }
+    .date-controls { display: grid; grid-template-columns: 1.3fr auto; gap: 10px; align-items: center; }
+    .date-input { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1.5px solid var(--border-light); background: #fff; font-family: inherit; font-size: 13px; direction: ltr; text-align: left; }
+    .date-cascade { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .date-cascade select { padding: 8px 10px; border-radius: 10px; border: 1px solid var(--border-light); background: #fff; font-family: inherit; font-size: 12px; direction: ltr; }
 
     .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
     .search-box, .filter-select { padding: 9px 14px; border-radius: 10px; border: 1.5px solid var(--border-light); background: var(--surface-alt); font-family: inherit; font-size: 13px; }
@@ -224,7 +232,8 @@
       .sidebar-footer { display: none; }
       .main { padding: 14px; }
       .invoice-launchers { grid-template-columns: 1fr; }
-      .cascade-date { grid-column: span 1; }
+      .date-box { grid-column: span 1; }
+      .date-controls { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -263,7 +272,7 @@
           <div class="brand-icon">GT</div>
           <div>
             <h2>Grain Trade</h2>
-            <span>النظام الذكي</span>
+            <span>المعاملات بالدينار العراقي</span>
           </div>
         </div>
         <nav class="nav-list">
@@ -284,7 +293,7 @@
           </div>
           <div class="topbar-right">
             <div class="notif-wrap">
-              <button class="bell-btn" id="bellBtn" title="الإشعارات">
+              <button class="bell-btn" id="bellBtn" title="الإشعارات" aria-label="الإشعارات">
                 🔔
                 <span class="bell-badge" id="bellBadge">0</span>
               </button>
@@ -321,8 +330,8 @@
             </div>
 
             <div class="invoice-launchers">
-              <button type="button" class="btn btn-green launcher-btn" id="openPurchaseBtn"> فاتورة شراء </button>
-              <button type="button" class="btn btn-red launcher-btn" id="openSaleBtn"> فاتورة بيع </button>
+              <button type="button" class="btn btn-green launcher-btn" id="openPurchaseBtn">+ فاتورة شراء (يسحب من القاصة)</button>
+              <button type="button" class="btn btn-red launcher-btn" id="openSaleBtn">+ فاتورة بيع (يُضاف للقاصة)</button>
             </div>
 
             <!-- نموذج فاتورة الشراء -->
@@ -334,14 +343,23 @@
                 <div class="field"><label>مبلغ الشراء الكلي (IQD)</label><input id="pBuyTotal" class="money-input" type="text" inputmode="numeric" required placeholder="0" /></div>
                 <div class="field"><label>الواصل للمورد (يُسحب من القاصة)</label><input id="pBuyPaid" class="money-input" type="text" inputmode="numeric" required placeholder="0" /></div>
                 <div class="field"><label>متبقي المورد (IQD)</label><input id="pBuyRemaining" class="money-input" type="text" readonly value="0" /></div>
-                <div class="cascade-date">
-                  <div class="cascade-date-head"><span>تاريخ الفاتورة / التسديد (سنة ← شهر ← يوم)</span><span id="pDatePreview" style="color:var(--gold-700);">—</span></div>
-                  <div class="cascade-selects">
-                    <select id="pYear" required></select>
-                    <select id="pMonth" required disabled></select>
-                    <select id="pDay" required disabled></select>
+
+                <div class="date-box">
+                  <div class="date-head">
+                    <span>تاريخ الفاتورة / التسديد (يدوي أو تلقائي)</span>
+                    <span id="pDatePreview" style="color:var(--gold-700);direction:ltr;">—</span>
+                  </div>
+                  <div class="date-controls">
+                    <input id="pDateInput" class="date-input" type="date" required />
+                    <button type="button" class="btn btn-gold" id="pTodayBtn">تاريخ اليوم</button>
+                  </div>
+                  <div class="date-cascade">
+                    <select id="pYear"></select>
+                    <select id="pMonth" disabled></select>
+                    <select id="pDay" disabled></select>
                   </div>
                 </div>
+
                 <div class="field" style="display:flex;align-items:flex-end;">
                   <button class="btn btn-green" type="submit" style="width:100%;">حفظ فاتورة الشراء</button>
                 </div>
@@ -357,14 +375,23 @@
                 <div class="field"><label>مبلغ البيع (IQD)</label><input id="sSellTotal" class="money-input" type="text" inputmode="numeric" required placeholder="0" /></div>
                 <div class="field"><label>الواصل من الزبون (يُضاف للقاصة)</label><input id="sSellPaid" class="money-input" type="text" inputmode="numeric" required placeholder="0" /></div>
                 <div class="field"><label>المتبقي بذمة الزبون (IQD)</label><input id="sSellRemaining" class="money-input" type="text" readonly value="0" /></div>
-                <div class="cascade-date">
-                  <div class="cascade-date-head"><span>تاريخ التسديد (سنة ← شهر ← يوم)</span><span id="sDatePreview" style="color:var(--gold-700);">—</span></div>
-                  <div class="cascade-selects">
-                    <select id="sYear" required></select>
-                    <select id="sMonth" required disabled></select>
-                    <select id="sDay" required disabled></select>
+
+                <div class="date-box">
+                  <div class="date-head">
+                    <span>تاريخ التسديد (يدوي أو تلقائي)</span>
+                    <span id="sDatePreview" style="color:var(--gold-700);direction:ltr;">—</span>
+                  </div>
+                  <div class="date-controls">
+                    <input id="sDateInput" class="date-input" type="date" required />
+                    <button type="button" class="btn btn-gold" id="sTodayBtn">تاريخ اليوم</button>
+                  </div>
+                  <div class="date-cascade">
+                    <select id="sYear"></select>
+                    <select id="sMonth" disabled></select>
+                    <select id="sDay" disabled></select>
                   </div>
                 </div>
+
                 <div class="field" style="display:flex;align-items:flex-end;">
                   <button class="btn btn-red" type="submit" style="width:100%;">حفظ فاتورة البيع</button>
                 </div>
@@ -513,12 +540,7 @@
       appId: "1:33252921272:web:687670b51850ed3889c94d"
     };
 
-    const STAFF_EMAILS = [
-      "trt1980@gmail.com",
-      "aliallaban@gmail.com",
-      "alialkzily@gmail.com"
-    ];
-
+    const STAFF_EMAILS = ["trt1980@gmail.com", "aliallaban@gmail.com", "alialkzily@gmail.com"];
     const WELCOME_MAP = {
       "trt1980@gmail.com": "مرحبا ترتيب الغزالي",
       "aliallaban@gmail.com": "مرحبا علي اللبان",
@@ -559,7 +581,7 @@
 
     const vaultRef = doc(db, "treasury", "main");
 
-    // إدارة جلسة الـ 24 ساعة
+    // جلسة 24 ساعة
     function startSessionTimer() {
       clearInterval(sessionInterval);
       const tick = () => {
@@ -580,37 +602,78 @@
       sessionInterval = setInterval(tick, 60000);
     }
 
-    // منتقي التاريخ المتدرج
-    function setupCascadeDate(yearId, monthId, dayId, previewId) {
-      const yEl = document.getElementById(yearId), mEl = document.getElementById(monthId), dEl = document.getElementById(dayId), pEl = document.getElementById(previewId);
+    // خانة التاريخ الاحترافية (يدوي + زر تاريخ اليوم + قوائم متزامنة)
+    function setupProDate(cfg) {
+      const dateInput = document.getElementById(cfg.inputId);
+      const todayBtn = document.getElementById(cfg.todayBtnId);
+      const yEl = document.getElementById(cfg.yearId);
+      const mEl = document.getElementById(cfg.monthId);
+      const dEl = document.getElementById(cfg.dayId);
+      const preview = document.getElementById(cfg.previewId);
+
       const nowYear = new Date().getFullYear();
       yEl.innerHTML = `<option value="">Year</option>`;
       for (let y = nowYear + 2; y >= 2023; y--) yEl.innerHTML += `<option value="${y}">${y}</option>`;
-      const popMonths = () => {
-        mEl.innerHTML = `<option value="">Month</option>`; dEl.innerHTML = `<option value="">Day</option>`; dEl.disabled = true;
-        if (!yEl.value) { mEl.disabled = true; pEl.textContent = "—"; return; }
-        mEl.disabled = false;
-        for (let m = 1; m <= 12; m++) { const mm = String(m).padStart(2, "0"); mEl.innerHTML += `<option value="${mm}">${mm}</option>`; }
-        pEl.textContent = yEl.value;
-      };
-      const popDays = () => {
+
+      const syncSelectsFromInput = () => {
+        const val = dateInput.value;
+        preview.textContent = val || "—";
+        if (!val) { yEl.value = ""; mEl.value = ""; dEl.value = ""; mEl.disabled = true; dEl.disabled = true; return; }
+        const [y, m, d] = val.split("-");
+        yEl.value = y || "";
+        mEl.disabled = !y;
+        mEl.innerHTML = `<option value="">Month</option>`;
+        for (let i = 1; i <= 12; i++) { const mm = String(i).padStart(2, "0"); mEl.innerHTML += `<option value="${mm}">${mm}</option>`; }
+        mEl.value = m || "";
+        dEl.disabled = !(y && m);
         dEl.innerHTML = `<option value="">Day</option>`;
-        if (!yEl.value || !mEl.value) { dEl.disabled = true; return; }
+        if (y && m) {
+          const days = new Date(Number(y), Number(m), 0).getDate();
+          for (let i = 1; i <= days; i++) { const dd = String(i).padStart(2, "0"); dEl.innerHTML += `<option value="${dd}">${dd}</option>`; }
+          dEl.value = d || "";
+        }
+      };
+
+      const syncInputFromSelects = () => {
+        if (!yEl.value) { mEl.disabled = true; dEl.disabled = true; return; }
+        mEl.disabled = false;
+        if (!mEl.value) { dEl.disabled = true; return; }
+        const prevDay = dEl.value;
         dEl.disabled = false;
         const days = new Date(Number(yEl.value), Number(mEl.value), 0).getDate();
-        for (let d = 1; d <= days; d++) { const dd = String(d).padStart(2, "0"); dEl.innerHTML += `<option value="${dd}">${dd}</option>`; }
-        pEl.textContent = `${yEl.value}-${mEl.value}`;
+        dEl.innerHTML = `<option value="">Day</option>`;
+        for (let i = 1; i <= days; i++) { const dd = String(i).padStart(2, "0"); dEl.innerHTML += `<option value="${dd}">${dd}</option>`; }
+        if (prevDay && Number(prevDay) <= days) dEl.value = prevDay;
+        if (yEl.value && mEl.value && dEl.value) {
+          dateInput.value = `${yEl.value}-${mEl.value}-${dEl.value}`;
+          preview.textContent = dateInput.value;
+        }
       };
-      yEl.addEventListener("change", popMonths);
-      mEl.addEventListener("change", popDays);
-      dEl.addEventListener("change", () => { if (dEl.value) pEl.textContent = `${yEl.value}-${mEl.value}-${dEl.value}`; });
+
+      const setToday = () => {
+        const now = new Date();
+        const yyyy = now.getFullYear();
+        const mm = String(now.getMonth() + 1).padStart(2, "0");
+        const dd = String(now.getDate()).padStart(2, "0");
+        dateInput.value = `${yyyy}-${mm}-${dd}`;
+        syncSelectsFromInput();
+      };
+
+      dateInput.addEventListener("change", syncSelectsFromInput);
+      todayBtn.addEventListener("click", setToday);
+      yEl.addEventListener("change", syncInputFromSelects);
+      mEl.addEventListener("change", syncInputFromSelects);
+      dEl.addEventListener("change", syncInputFromSelects);
+
       return {
-        getValue: () => (yEl.value && mEl.value && dEl.value) ? `${yEl.value}-${mEl.value}-${dEl.value}` : "",
-        reset: () => { yEl.value = ""; popMonths(); }
+        getValue: () => dateInput.value,
+        setToday,
+        reset: () => { dateInput.value = ""; syncSelectsFromInput(); }
       };
     }
-    const pDatePicker = setupCascadeDate("pYear", "pMonth", "pDay", "pDatePreview");
-    const sDatePicker = setupCascadeDate("sYear", "sMonth", "sDay", "sDatePreview");
+
+    const pDate = setupProDate({ inputId: "pDateInput", todayBtnId: "pTodayBtn", yearId: "pYear", monthId: "pMonth", dayId: "pDay", previewId: "pDatePreview" });
+    const sDate = setupProDate({ inputId: "sDateInput", todayBtnId: "sTodayBtn", yearId: "sYear", monthId: "sMonth", dayId: "sDay", previewId: "sDatePreview" });
 
     // التنقل
     document.querySelectorAll(".nav-btn").forEach(btn => {
@@ -642,8 +705,8 @@
 
     // النماذج
     const purchaseBox = document.getElementById("purchaseBox"), saleBox = document.getElementById("saleBox"), closeFormBtn = document.getElementById("closeFormBtn");
-    document.getElementById("openPurchaseBtn").addEventListener("click", () => { purchaseBox.classList.add("open"); saleBox.classList.remove("open"); closeFormBtn.style.display = "inline-flex"; });
-    document.getElementById("openSaleBtn").addEventListener("click", () => { saleBox.classList.add("open"); purchaseBox.classList.remove("open"); closeFormBtn.style.display = "inline-flex"; });
+    document.getElementById("openPurchaseBtn").addEventListener("click", () => { purchaseBox.classList.add("open"); saleBox.classList.remove("open"); closeFormBtn.style.display = "inline-flex"; if (!pDate.getValue()) pDate.setToday(); });
+    document.getElementById("openSaleBtn").addEventListener("click", () => { saleBox.classList.add("open"); purchaseBox.classList.remove("open"); closeFormBtn.style.display = "inline-flex"; if (!sDate.getValue()) sDate.setToday(); });
     closeFormBtn.addEventListener("click", () => { purchaseBox.classList.remove("open"); saleBox.classList.remove("open"); closeFormBtn.style.display = "none"; });
 
     const pBuyTotal = document.getElementById("pBuyTotal"), pBuyPaid = document.getElementById("pBuyPaid"), pBuyRemaining = document.getElementById("pBuyRemaining");
@@ -719,7 +782,6 @@
       return "credit";
     }
 
-    // إنشاء طلب إيداع رأس مال أو سحب أرباح (يتطلب موافقة البقية)
     async function createVaultRequest(kind, rawAmount) {
       const amt = parseMoney(rawAmount);
       if (amt <= 0) throw new Error("أدخل مبلغاً أكبر من صفر.");
@@ -732,20 +794,9 @@
       await runTransaction(db, async (tx) => {
         const reqRef = doc(collection(db, "treasury_requests"));
         const label = kind === "capital_in" ? "إيداع رأس مال" : "سحب أرباح";
-        tx.set(reqRef, {
-          kind, amount: amt, requester: currentUserEmail,
-          status: "pending", approvals: [], rejections: [], requiredApprovals,
-          createdAt: serverTimestamp()
-        });
-        tx.set(doc(collection(db, "notifications")), {
-          title: `طلب ${label} بانتظار الموافقة`,
-          body: `${currentUserEmail} يطلب ${label} بقيمة ${fmt(amt)}`,
-          actor: currentUserEmail, readBy: [currentUserEmail], createdAt: serverTimestamp()
-        });
-        tx.set(doc(collection(db, "audit_logs")), {
-          action: `طلب ${label}`, entryType: "treasury_request", summary: `بانتظار موافقة (${requiredApprovals})`,
-          amount: amt, actor: currentUserEmail, createdAt: serverTimestamp()
-        });
+        tx.set(reqRef, { kind, amount: amt, requester: currentUserEmail, status: "pending", approvals: [], rejections: [], requiredApprovals, createdAt: serverTimestamp() });
+        tx.set(doc(collection(db, "notifications")), { title: `طلب ${label} بانتظار الموافقة`, body: `${currentUserEmail} يطلب ${label} بقيمة ${fmt(amt)}`, actor: currentUserEmail, readBy: [currentUserEmail], createdAt: serverTimestamp() });
+        tx.set(doc(collection(db, "audit_logs")), { action: `طلب ${label}`, entryType: "treasury_request", summary: `بانتظار موافقة (${requiredApprovals})`, amount: amt, actor: currentUserEmail, createdAt: serverTimestamp() });
       });
     }
 
@@ -761,7 +812,6 @@
       catch (err) { alert(err.message); }
     });
 
-    // التصويت على طلب القاصة (موافقة / رفض) وتنفيذ المعاملة عند اكتمال النصاب
     window.voteVaultRequest = async (reqId, decision) => {
       try {
         await runTransaction(db, async (tx) => {
@@ -777,11 +827,7 @@
           if (decision === "reject") {
             rejections.add(currentUserEmail);
             tx.update(reqRef, { status: "rejected", rejections: [...rejections], decidedAt: serverTimestamp() });
-            tx.set(doc(collection(db, "notifications")), {
-              title: "تم رفض طلب القاصة",
-              body: `${currentUserEmail} رفض طلب ${req.kind === "capital_in" ? "إيداع رأس مال" : "سحب أرباح"} (${fmt(req.amount)})`,
-              actor: currentUserEmail, readBy: [currentUserEmail], createdAt: serverTimestamp()
-            });
+            tx.set(doc(collection(db, "notifications")), { title: "تم رفض طلب القاصة", body: `${currentUserEmail} رفض طلب ${req.kind === "capital_in" ? "إيداع رأس مال" : "سحب أرباح"} (${fmt(req.amount)})`, actor: currentUserEmail, readBy: [currentUserEmail], createdAt: serverTimestamp() });
             return;
           }
 
@@ -804,38 +850,21 @@
 
             tx.set(vaultRef, { balance: after, capitalTotal, withdrawalsTotal, updatedAt: serverTimestamp() }, { merge: true });
             tx.update(reqRef, { status: "approved", approvals: [...approvals], executedAt: serverTimestamp() });
-            tx.set(doc(collection(db, "treasury_txns")), {
-              kind: req.kind, amount: amt, before, after,
-              note: `معتمد جماعياً (مقدم الطلب: ${req.requester})`,
-              actor: currentUserEmail, createdAt: serverTimestamp()
-            });
-            tx.set(doc(collection(db, "notifications")), {
-              title: "تم تنفيذ عملية القاصة بنجاح",
-              body: `اعتماد ${req.kind === "capital_in" ? "إيداع رأس مال" : "سحب أرباح"} بقيمة ${fmt(amt)}`,
-              actor: currentUserEmail, readBy: [currentUserEmail], createdAt: serverTimestamp()
-            });
-            tx.set(doc(collection(db, "audit_logs")), {
-              action: req.kind === "capital_in" ? "اعتماد إيداع رأس مال" : "اعتماد سحب أرباح",
-              entryType: "treasury", summary: `مقدم الطلب: ${req.requester}`, amount: amt,
-              actor: currentUserEmail, createdAt: serverTimestamp()
-            });
+            tx.set(doc(collection(db, "treasury_txns")), { kind: req.kind, amount: amt, before, after, note: `معتمد جماعياً (مقدم الطلب: ${req.requester})`, actor: currentUserEmail, createdAt: serverTimestamp() });
+            tx.set(doc(collection(db, "notifications")), { title: "تم تنفيذ عملية القاصة بنجاح", body: `اعتماد ${req.kind === "capital_in" ? "إيداع رأس مال" : "سحب أرباح"} بقيمة ${fmt(amt)}`, actor: currentUserEmail, readBy: [currentUserEmail], createdAt: serverTimestamp() });
+            tx.set(doc(collection(db, "audit_logs")), { action: req.kind === "capital_in" ? "اعتماد إيداع رأس مال" : "اعتماد سحب أرباح", entryType: "treasury", summary: `مقدم الطلب: ${req.requester}`, amount: amt, actor: currentUserEmail, createdAt: serverTimestamp() });
           } else {
             tx.update(reqRef, { approvals: [...approvals] });
-            tx.set(doc(collection(db, "notifications")), {
-              title: "موافقة جزئية على طلب القاصة",
-              body: `${currentUserEmail} وافق على الطلب (${approvals.size}/${required})`,
-              actor: currentUserEmail, readBy: [currentUserEmail], createdAt: serverTimestamp()
-            });
+            tx.set(doc(collection(db, "notifications")), { title: "موافقة جزئية على طلب القاصة", body: `${currentUserEmail} وافق على الطلب (${approvals.size}/${required})`, actor: currentUserEmail, readBy: [currentUserEmail], createdAt: serverTimestamp() });
           }
         });
       } catch (err) { alert(err.message); }
     };
 
-    // فواتير الشراء والبيع مع إشعار الجميع
     document.getElementById("purchaseForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const dueDate = pDatePicker.getValue();
-      if (!dueDate) return alert("اختر السنة والشهر واليوم.");
+      const dueDate = pDate.getValue();
+      if (!dueDate) return alert("اختر أو أدخل التاريخ.");
       const total = parseMoney(pBuyTotal.value);
       const paid = Math.min(total, parseMoney(pBuyPaid.value));
       const rem = Math.max(0, total - paid);
@@ -857,14 +886,14 @@
           tx.set(doc(collection(db, "notifications")), { title: "فاتورة شراء جديدة", body: `${currentUserEmail} سجل شراء من ${party} (${fmt(total)})`, actor: currentUserEmail, readBy: [currentUserEmail], createdAt: serverTimestamp() });
           tx.set(doc(collection(db, "audit_logs")), { action: "إنشاء فاتورة شراء", entryType: "purchase", summary: `${party} — ${material}`, amount: total, actor: currentUserEmail, createdAt: serverTimestamp() });
         });
-        e.target.reset(); pDatePicker.reset(); calcP();
+        e.target.reset(); pDate.reset(); calcP();
       } catch (err) { alert(err.message); }
     });
 
     document.getElementById("saleForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const dueDate = sDatePicker.getValue();
-      if (!dueDate) return alert("اختر السنة والشهر واليوم.");
+      const dueDate = sDate.getValue();
+      if (!dueDate) return alert("اختر أو أدخل التاريخ.");
       const total = parseMoney(sSellTotal.value);
       const paid = Math.min(total, parseMoney(sSellPaid.value));
       const rem = Math.max(0, total - paid);
@@ -885,11 +914,10 @@
           tx.set(doc(collection(db, "notifications")), { title: "فاتورة بيع جديدة", body: `${currentUserEmail} سجل بيعاً للزبون ${party} (${fmt(total)})`, actor: currentUserEmail, readBy: [currentUserEmail], createdAt: serverTimestamp() });
           tx.set(doc(collection(db, "audit_logs")), { action: "إنشاء فاتورة بيع", entryType: "sale", summary: `${party} — ${material}`, amount: total, actor: currentUserEmail, createdAt: serverTimestamp() });
         });
-        e.target.reset(); sDatePicker.reset(); calcS();
+        e.target.reset(); sDate.reset(); calcS();
       } catch (err) { alert(err.message); }
     });
 
-    // التسديد
     const modal = document.getElementById("settlementModal"), modeEl = document.getElementById("settlementMode"), amountEl = document.getElementById("settlementAmount");
     window.openSettlement = (type, encodedName, remaining) => {
       activeSettlement = { type, name: decodeURIComponent(encodedName), remaining: Number(remaining) };
